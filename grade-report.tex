@@ -1,5 +1,4 @@
 \documentclass[10pt]{article}
-
 \usepackage{geometry}
 \geometry{margin=5em}
 \usepackage[export]{adjustbox}
@@ -22,7 +21,7 @@
 \usepackage{luacode}
 \newcommand{\rulefilldate}{\parbox[t]{6em}{\centering\hrulefill\\\footnotesize mm/dd/yyyy}}
 \input{"vars.local.tex"}
-\input{"behavior-report.tex"}
+%\input{"behavior-report.tex"}
 \begin{luacode}
 cutOffCap = 10
 local ftcsv = require("ftcsv")
@@ -58,14 +57,34 @@ classTitle = table.findClass(assignmentRecords)
 tex.print(classTitle)
 assignmentLocations = {}
 assignmentInfo = {}
-titles = assignmentRecords[2]
 standardsDue = assignmentRecords[3]
 
-for i, title in pairs(titles) do
-	if title ~= "" and not string.find(title, "Binder Check") and not string.find(title, "Exit Ticket") then
-		table.insert(assignmentLocations, i)
-	end
+function parseStandard(str)
+    return str:match("%((.-)%)")
 end
+
+function groupByStandard(tb)
+    local output = {}
+    local group = {}
+    for i, title in pairs(tb) do
+	  if title == "Academic" then 
+	  	break
+	  end
+        if title ~= "Name" and title ~= "Email" and title ~= "Student ID" and title ~= nil and not title:match("^%s*$")  then
+            local year, month, day = title:match("(%d%d%d%d)-(%d%d)-(%d%d)")
+            if year ~= nil then
+                table.insert(group, i)
+            else
+                local standard = parseStandard(title)
+                output[standard] = group
+                group = {}
+            end
+        end
+    end
+    return output
+end
+
+local assignmentGroups = groupByStandard(standardsDue)
 
 for j, l in ipairs(assignmentLocations) do 
 	local assignment = {}
@@ -84,6 +103,7 @@ for j, l in ipairs(assignmentLocations) do
 	until due ~= nil
 	table.insert(assignmentInfo, assignment)			
 end
+
 
 function printGradeReport(i)
 	local cutOffCount = 0
@@ -117,40 +137,22 @@ function printGradeReport(i)
 		end
 	end
 		
-	local function printGrades(group)
+	local function printGrades()
 		local count = 0
-		for l, standards in pairs(group) do
-			if #standards ~= 0 then
-				count = count + 1
-				tex.print("\\begin{itemize}")
-				tex.print("\\item")
-				tex.print((titles[assignmentLocations[l]]:gsub("#", "\\#")))
-				tex.print("\\begin{itemize}")
-					for i, standard in ipairs(standards) do
-						cutOffCount = cutOffCount + 1
-						tex.print("\\item")
-						 local info = standardsDue[standard]
-						 tex.print(info:match( "%((.-)%)") .. "\\ \\leaders\\hbox{\\raisebox{0.5ex}{.}}\\hfill\\kern0pt\\ {}" .. record[standard])
+		for standard, assignments in pairs(assignmentGroups) do
+			tex.print("\\item " .. standard .. "\\par")
+			for i = #assignments, 1, -1 do
+				if record[assignments[i]] ~= "4" and record[assignments[i]] ~= "E" then
+					count = count + 1
+					if count <= cutOffCap then 
+						local assignmentTitle = standardsDue[assignments[i]]:match("%d%d%d%d%-%d%d%-%d%d:%s*(.*)")
+						tex.print("\\hspace{.5em} - ".. assignmentTitle:gsub("#", "\\#") .. "\\ \\leaders\\hbox{\\raisebox{0.5ex}{.}}\\hfill\\kern0pt\\ {}" .. record[assignments[i]] .. "\\vspace{0.25em}\\par")
 					end
-				tex.print("\\end{itemize}")
-				tex.print("\\end{itemize}")
-				if cutOffCount > cutOffCap then
-					return
 				end
 			end
 		end
-		if count == 0 then
-			tex.print("\\begin{itemize}")
-			tex.print("\\item N/A")
-			tex.print("\\end{itemize}")
-		end
 	end
-	behaviorRecord = table.findByName(behaviorRecords, name, classTitle)
-	if behaviorRecord == nil then
-		tex.print(name .. "\\clearpage")
-		goto continue
-	end
-	printBehaviorReport(behaviorRecord)
+	--[[
 	tex.print("\\noindent")
 	tex.print("Dear " .. name:gsub("^(.-),%s*(.-)$", "%2 %1") .. ",\\\\[1em]")
 	tex.print("\\indent This is the summary of your \\emph{most recent " .. cutOffCap .. "} revisable Action Opportunities (AOs) in this class as of \\today.  The full status of your grade can always be found on Jump Rope. The AOs are grouped by grade, depending on whether they are missing (M),  fall below 2.5 or below 4. If you need to revise an AO that is much older than the most recent ones, please use the space below to indicate which AOs you would like to revise. If you are intending to revise an AO outside of the regular in-class revision day, please make an appointment with Dr. Benjamin with the \\textit{\\textbf{Out-of-Class Appointment}} form below. \\textbf{Please be advised that any AO submission without proctoring will not be accepted.}  \\\\[1em] AOs to revise:  \\hrulefill .\\vspace{1em}\\par")	
@@ -158,21 +160,27 @@ function printGradeReport(i)
 	tex.print("\\begin{center}")
 	tex.print("$\\bullet$ 5th Period, Mon on \\rulefilldate \\hfill $\\bullet$ 5th Period, Wed on \\rulefilldate \\hfill $\\bullet$ After School, Tue on \\rulefilldate") 
 	tex.print("\\end{center}\\vspace{.5em} Approved by \\rule{16em}{.4pt}\\par\\vspace{1em}")
-	tex.print("\\noindent\\hrulefill \\raisebox{-.6ex}{\\textit{\\textbf{Current Grade Summary}}} \\hrulefill\\vspace{.5em} \\par")
-	tex.print("\\noindent Name: " .. grade["Student First Name"] .. " " .. grade["Student Last Name"] .. "\\hfill "  .. "Section Name: " .. grade["Section Name"] .. "\\hfill Section ID: " .. grade["Section External ID"] .. "\\hfill Current Grade: " .. grade["Conversion"] .. "/100")
-	tex.print("\\begin{itemize}\\footnotesize")
+	]]
+	tex.print("\\huge \\begin{center}{\\Huge \\textbf{Grade Report}}\\par {\\normalsize as of \\today}\\end{center}")
+	tex.print("\\noindent\\hrulefill\\ \\raisebox{-.6ex}{\\textit{\\textbf{Current Grade Summary}}} \\hrulefill\\vspace{.5em} \\par")
+	tex.print("\\noindent {\\Large Name: " .. grade["Student First Name"] .. " " .. grade["Student Last Name"] .. "\\hfill "  .. "Section Name: " .. grade["Section Name"] .. "\\newline Section ID: " .. grade["Section External ID"] .. "\\hfill Current Grade: " .. grade["Conversion"] .. "/100\\par}")
+	tex.print("\\noindent\\hrulefill\\ \\raisebox{-.6ex}{\\textit{\\textbf{Recent Outstanding AO's}}} \\hrulefill\\vspace{.5em} \\par")
+	tex.print("\\begin{itemize}")
+	printGrades()
+	--[[
 	tex.print("\\item \\textbf{Missing}")
 	printGrades(missing)
 	tex.print("\\item \\textbf{Below 2.5}")
 	printGrades(belowPass)
 	tex.print("\\item \\textbf{Below 4}")
 	printGrades(below4)
+	]]
 	tex.print("\\end{itemize}")
 	tex.print("\\clearpage")
 	::continue::
 end
 for i = 4, #assignmentRecords do
-printGradeReport(i)
+	printGradeReport(i)
 end
 \end{luacode*}
 
