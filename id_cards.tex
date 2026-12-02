@@ -1,0 +1,52 @@
+\documentclass[11t]{article}
+\usepackage{geometry}
+\geometry{margin=5em}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\pagestyle{empty}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18} 
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{luacode}
+\newcommand{\rulefilldate}{\parbox[t]{6em}{\centering\hrulefill\\\footnotesize mm/dd/yyyy}}
+\newcommand{\header}{\begin{center}
+{\Huge \textbf{CONFIDENTIAL — KEEP SECURE}}
+\LARGE
+
+This document contains personal student identification information. Please keep it confidential and do not share it with others.
+
+\hrulefill
+\end{center}}
+\input{"vars.local.tex"}
+\begin{luacode}
+local ftcsv = require("ftcsv")
+source = ftcsv.parse("\csvsourceid", {headers=true})
+\end{luacode}
+
+\begin{document}
+
+\begin{luacode*}
+for _, student in ipairs(source) do
+	local id = student["Student External ID"]
+	tex.print("\\header")
+	tex.print("\\huge")
+	tex.print("\\begin{center}")
+	tex.print(student["Student First Name"], student["Student Last Name"], "\\par\\vspace{2em}")
+	tex.print("\\textbf{Student ID}\\par\\vspace{2em}")
+	tex.print("\\textbf{".. "000000000" .. "}")
+	tex.print("\\end{center}")
+	tex.print("\\clearpage")
+end
+\end{luacode*}
+\end{document}
