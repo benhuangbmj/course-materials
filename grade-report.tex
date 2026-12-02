@@ -1,4 +1,4 @@
-\documentclass[10pt]{article}
+\documentclass[11t]{article}
 \usepackage{geometry}
 \geometry{margin=5em}
 \usepackage[export]{adjustbox}
@@ -60,7 +60,15 @@ assignmentInfo = {}
 standardsDue = assignmentRecords[3]
 
 function parseStandard(str)
-    return str:match("%((.-)%)")
+    local code = str:match("%((.-)%)")
+    if code == "BASE.MAT.PR.03" then 
+    	return "\\textbf{BE PRECISE}" 
+    elseif code == "BASE.MAT.A.03" then
+      return "\\textbf{ARGUE}"
+    elseif code == "BASE.MAT.M.02" then
+      return "\\textbf{MODEL}"
+    end  
+    return code
 end
 
 function groupByStandard(tb)
@@ -108,8 +116,8 @@ end
 function printGradeReport(i)
 	local cutOffCount = 0
 	local record = assignmentRecords[i]
-	local email = record[3]
-	if email == "" then
+	local studentID = record[4]
+	if studentID == "" then
 		goto continue
 	end
 	local ID = record[4]
@@ -163,8 +171,8 @@ function printGradeReport(i)
 	]]
 	tex.print("\\huge \\begin{center}{\\Huge \\textbf{Grade Report}}\\par {\\normalsize as of \\today}\\end{center}")
 	tex.print("\\noindent\\hrulefill\\ \\raisebox{-.6ex}{\\textit{\\textbf{Current Grade Summary}}} \\hrulefill\\vspace{.5em} \\par")
-	tex.print("\\noindent {\\Large Name: " .. grade["Student First Name"] .. " " .. grade["Student Last Name"] .. "\\hfill "  .. "Section Name: " .. grade["Section Name"] .. "\\newline Section ID: " .. grade["Section External ID"] .. "\\hfill Current Grade: " .. grade["Conversion"] .. "/100\\par}")
-	tex.print("\\noindent\\hrulefill\\ \\raisebox{-.6ex}{\\textit{\\textbf{Recent Outstanding AO's}}} \\hrulefill\\vspace{.5em} \\par")
+	tex.print("\\noindent {\\LARGE Name: " .. grade["Student First Name"] .. " " .. grade["Student Last Name"] .. "\\hfill "  .. "Section Name: " .. grade["Section Name"] .. "\\newline Section ID: " .. grade["Section External ID"] .. "\\hfill Current Grade: " .. grade["Conversion"] .. "/100\\par}")
+	tex.print("\\noindent\\hrulefill\\ \\raisebox{-.6ex}{\\textit{\\textbf{Recent Outstanding AO's}}} \\hrulefill\\vspace{.5em} \\par\\LARGE")
 	tex.print("\\begin{itemize}")
 	printGrades()
 	--[[
@@ -176,6 +184,7 @@ function printGradeReport(i)
 	printGrades(below4)
 	]]
 	tex.print("\\end{itemize}")
+	tex.print("\\vspace{\\stretch{1}}\\huge \\textbf{IMPORTANT:} \\textit{Please check JumpRope for the most updated and comprehensive grade.}")
 	tex.print("\\clearpage")
 	::continue::
 end

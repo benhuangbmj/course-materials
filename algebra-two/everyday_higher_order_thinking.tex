@@ -73,12 +73,75 @@ end
 \end{luacode*}
 \frame{\titlepage}
 \Large
+\begin{frame}
+\small
+\ehot
+\begin{tabular}{b{0.75\textwidth}|m{0.15\textwidth}}
+\begin{minipage}{0.75\textwidth}
+\directlua{pi = 3.1415926; function h(x) return 410.5/pi/x^2 end; function s(x) return 2*pi*x*h(x) + 2*pi*x^2 end;}
+\normalsize
+Still assume the volume of the cylindrical can is 410.5 $\text{cm}^3$. Last time, you experimented on some specific radii and completed the following table
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+radius&height&surface area\\\hline
+2cm&\directlua{tex.print(h(2))}cm&\directlua{tex.print(s(2))}cm$^2$\\\hline
+3cm&\directlua{tex.print(h(3))}cm&\directlua{tex.print(s(3))}cm$^2$\\\hline
+4cm&\directlua{tex.print(h(4))}cm&\directlua{tex.print(s(4))}cm$^2$\\\hline
+\end{tabular}
+\end{center}
+You also noted that $\color{red} \displaystyle \mathbf{h = \frac{V}{\pi r^2}}$.
+\begin{enumerate}[label = \arabic*, itemsep=1em]
+\item
+Can you plot a graph to represent the radius--surface area relation?
+\item What do you notice? What do you wonder? 
+\end{enumerate}
+\end{minipage}
+&
+Reference: For cylinders, 
+\[\begin{aligned}
+V &= \pi r^2h\\
+S &= 2\pi r h + 2\pi r^2
+\end{aligned}\]
+\includegraphics[height=0.4\paperheight]{soda_can_cartoon.png}
+\end{tabular}
+\end{frame}
 
 \begin{frame}
+\small
 \ehot
-\begin{figure}[h]
-\includegraphics[height=0.8\paperheight]{IM_U3L1_warm-up.png}
-\end{figure}
+\begin{tabular}{b{0.75\textwidth}|m{0.15\textwidth}}
+\begin{minipage}{0.75\textwidth}
+\directlua{pi = 3.1415926; function h(x) return 410.5/pi/x^2 end; function s(x) return 2*pi*x*h(x) + 2*pi*x^2 end;}
+\normalsize
+In order to find the cylindrical can with the minimum surface area, you decided to begin with some experiment. Still assume the volume of the cylindrical can is 410.5 $\text{cm}^3$.
+\begin{enumerate}[label = \arabic*, itemsep=1em]
+\item
+Complete the following table
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+radius&height&surface area\\\hline
+2cm&\phantom{\directlua{tex.print(h(2))}cm}&\phantom{\directlua{tex.print(s(2))}cm$^2$}\\\hline
+3cm&\phantom{\directlua{tex.print(h(3))}cm}&\phantom{\directlua{tex.print(s(3))}cm$^2$}\\\hline
+4cm&\phantom{\directlua{tex.print(h(4))}cm}&\phantom{\directlua{tex.print(s(4))}cm$^2$}\\\hline
+\end{tabular}
+\end{center}
+\item
+Can you plot a graph to represent the radius--surface area relation?
+\item What do you notice? What do you wonder? 
+\end{enumerate}
+\end{minipage}
+&
+Reference: For cylinders, 
+\[\begin{aligned}
+V &= \pi r^2h\\
+S &= 2\pi r h + 2\pi r^2
+\end{aligned}\]
+\includegraphics[height=0.4\paperheight]{soda_can_cartoon.png}
+\end{tabular}
 \end{frame}
 
 \begin{frame}
