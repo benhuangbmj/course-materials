@@ -1,4 +1,4 @@
-\documentclass[11t]{article}
+\documentclass[12pt, landscape]{article}
 \usepackage{geometry}
 \geometry{margin=5em}
 \usepackage[export]{adjustbox}
@@ -19,12 +19,16 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns}
 \usepackage{luacode}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+
 \newcommand{\rulefilldate}{\parbox[t]{6em}{\centering\hrulefill\\\footnotesize mm/dd/yyyy}}
 \newcommand{\header}{\begin{center}
 {\Huge \textbf{CONFIDENTIAL — KEEP SECURE}}
 \LARGE
 
-This document contains personal student identification information. Please keep it confidential and do not share it with others.
+This document contains personal student identification information. \par Please keep it confidential and do not share it with others.
 
 \hrulefill
 \end{center}}
@@ -43,8 +47,8 @@ for _, student in ipairs(source) do
 	tex.print("\\huge")
 	tex.print("\\begin{center}")
 	tex.print(student["Student First Name"], student["Student Last Name"], "\\par\\vspace{2em}")
-	tex.print("\\textbf{Student ID}\\par\\vspace{2em}")
-	tex.print("\\textbf{".. "000000000" .. "}")
+	tex.print("Student ID\\par\\vspace{4em}")
+	tex.print("\\Huge \\scalebox{3}{\\textbf{\\textls[200]{\\texttt{"..id.."}}}}")
 	tex.print("\\end{center}")
 	tex.print("\\clearpage")
 end
