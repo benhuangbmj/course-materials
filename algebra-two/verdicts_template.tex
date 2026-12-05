@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.5cm]{geometry}
+\usepackage{tikz}
+\usepackage{helvet}
+\usepackage{luacode}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---------- Settings ----------
+\newcommand{\numIDdigits}{8}      % number of digits in the student ID
+\newcommand{\bubbleR}{0.2}        % bubble radius (cm)
+\newcommand{\numrows}{12}
+% \bubble{x}{y}{label}
+\newcommand{\bubble}[3]{%
+  \draw[line width=0.5pt] (#1,#2) circle (\bubbleR);
+  \node[font=\fontsize{7}{7}\selectfont, text=black!100] at (#1,#2) {#3};
+}
+
+% \answerrow{x}{y}{question number}  -> choices 1,2,3,4
+\newcommand{\answerrow}[3]{%
+  \node[font=\small\bfseries, anchor=east] at (#1+0.8,#2) {#3.};
+  \foreach \k in {1,2,3,4}{%
+    \bubble{#1+0.8+0.35+0.8*\k-0.8}{#2}{\k}
+  }
+}
+
+\begin{document}
+\
+
+\begin{luacode*}
+ftcsv = require("../ftcsv")
+verdicts = ftcsv.parse("combined.csv", {headers = false})
+
+function placeAt(x, y, cb)
+  tex.print("\\begin{tikzpicture}[remember picture, overlay]")
+  tex.print(string.format("\\node[anchor=north west, inner sep=0pt] at ([xshift=%scm, yshift=%scm]current page.north west) {", x, y))
+  cb()
+  tex.print("};")
+  tex.print("\\end{tikzpicture}")
+end
+
+function printComment(str)
+  tex.print("\\parbox[t]{45em}{\\huge Comment: \\LARGE " .. str .. "}")
+end
+
+function printVerdict(verdict)
+  if #verdict < 3 then return end
+  tex.print("{\\renewcommand{\\arraystretch}{1.5}")
+  tex.print("\\LARGE\\begin{tabular}{|c|r|}")
+  tex.print("\\hline")
+  for i, col in ipairs(verdict) do
+    if i > #verdict - 2 then break end
+    if i ~= #verdict - 2 then
+      tex.print(i .. " & " .. col .. " \\\\ \\hline")
+    else
+      tex.print("Score & " .. col .. " \\\\ \\hline")
+    end
+  end
+  tex.print("\\end{tabular}}")
+end
+
+for i, verdict in ipairs(verdicts) do
+  tex.print("{\\Huge SCORED}")
+  placeAt(16, -12, function() printVerdict(verdict) end)
+  if verdict[#verdict - 1] ~= ""  then
+    placeAt(2, -23, function() printComment(verdict[#verdict - 1]) end)
+  end
+  tex.print("~\\clearpage")
+end
+\end{luacode*}
+
+\end{document}
