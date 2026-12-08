@@ -27,6 +27,7 @@
 \usepackage{amsfonts}
 \usepackage{tikz}
 \usetikzlibrary{angles,quotes}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 %\usepackage{amssymb}
@@ -73,6 +74,120 @@ end
 \end{luacode*}
 \frame{\titlepage}
 \Large
+
+\begin{frame}{Assessment Hierarchy: Action Opportunities (AO)}
+\large
+  % Visual Progression Flowchart
+  \begin{center}
+    \begin{tikzpicture}[
+      node distance=1.4cm,
+      box/.style={
+        rectangle, rounded corners, draw=blue!70!black, fill=blue!10,
+        thick, minimum width=2.7cm, minimum height=1.1cm, align=center, font=\small
+      },
+      arrow/.style={
+        -{Stealth[length=2.5mm]}, thick, draw=blue!70!black
+      }
+    ]
+      \node[box] (sc) {\textbf{Level 1}\\Skill Check};
+      \node[box, right=of sc] (fm) {\textbf{Level 2}\\Formative AO};
+      \node[box, right=of fm] (sm) {\textbf{Level 3}\\Summative AO};
+
+      \draw[arrow] (sc) -- node[above, font=\scriptsize\bfseries, text=green!45!black] {$\ge 3/4$} (fm);
+      \draw[arrow] (fm) -- node[above, font=\scriptsize\bfseries, text=green!45!black] {$\ge 3/4$} (sm);
+    \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.2cm}
+
+  % Policy Rules
+  \begin{block}{Mastery Gatekeeping Policy}
+    \begin{itemize}
+      \item \textbf{Sequential Progression:} All assessments follow a strict three-tier hierarchy: \textit{Skill Check $\rightarrow$ Formative $\rightarrow$ Summative}.
+      \item \textbf{Qualification Threshold:} Students must earn a minimum score of \textbf{3 out of 4 points} on the current level to unlock the next level.
+      \item \textbf{Targeted Remediation:} Scores below 3 points require targeted review and a reassessment of that tier before advancing.
+    \end{itemize}
+  \end{block}
+
+\end{frame}
+
+% Slide 1: Mindset & Purpose
+\begin{frame}{Why Organization Matters: Beyond Busywork}
+\small
+  \begin{alertblock}{Core Principle}
+    Organizing your binder is \textbf{not merely a chore}—it is an active part of organizing and internalizing what you learn.
+  \end{alertblock}
+
+  \vspace{0.3cm}
+
+  \begin{itemize}
+    \item \textbf{External Structure Builds Internal Clarity:} Grouping related papers trains your brain to see how individual lessons connect to bigger concepts.
+    \item \textbf{Active Review:} Deciding where a document belongs forces you to pause and recall its purpose.
+    \item \textbf{Friction-Free Studying:} When materials are easy to find, you spend your energy reviewing rather than searching.
+  \end{itemize}
+
+\end{frame}
+
+% Slide 2: The Binder & Folder System
+\begin{frame}{Your Organizational System: Dividers \& Workflow}
+\small
+  \begin{columns}[T]
+    % Left Column: Binder Categories
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Daily Binder (Use Dividers)}
+        Sort materials into four clear sections:
+        \begin{itemize}
+          \item \textbf{Worksheets:} Guided notes \& practice
+          \item \textbf{Assessments:} Action Opportunities (AOs)
+          \item \textbf{In-Progress:} Active tasks \& drafts
+          \item \textbf{Personal Notes:} Questions, project \& research ideas
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    % Right Column: Ordering & Lifecycle
+    \begin{column}{0.48\textwidth}
+      \begin{block}{2. Chronological Order}
+        \begin{itemize}
+          \item Keep papers in \textbf{date order} within every divider tab so you can trace your learning progression.
+        \end{itemize}
+      \end{block}
+
+      \vspace{0.15cm}
+
+      \begin{block}{3. Take-Home \& Archive Flow}
+        \begin{itemize}
+          \item \textbf{Take-Home Folder:} Carry active homework and handouts to and from class.
+          \item \textbf{Archive Binder:} Move completed units into a larger binder after each unit ends.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.25cm}
+
+  % Bottom Flow Diagram
+  \begin{center}
+    \begin{tikzpicture}[
+      node distance=1.1cm,
+      box/.style={
+        rectangle, rounded corners, draw=blue!70!black, fill=blue!10,
+        thick, minimum width=2.6cm, minimum height=0.75cm, align=center, font=\scriptsize\bfseries
+      },
+      arrow/.style={
+        -{Stealth[length=2mm]}, thick, draw=blue!70!black
+      }
+    ]
+      \node[box] (th) {Take-Home Folder\\(Daily Transit)};
+      \node[box, right=of th] (db) {Daily Class Binder\\(4 Categorized Tabs)};
+      \node[box, right=of db] (ar) {Archive Binder\\(Completed Units)};
+
+      \draw[arrow] (th) -- node[above, font=\tiny] {File by Tab} (db);
+      \draw[arrow] (db) -- node[above, font=\tiny] {End of Unit} (ar);
+    \end{tikzpicture}
+  \end{center}
+
+\end{frame}
 
 \begin{frame}
 \frametitle{Shared Space \& Materials Policy}

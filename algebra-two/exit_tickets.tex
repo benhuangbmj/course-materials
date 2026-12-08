@@ -1,6 +1,6 @@
 \documentclass[12pt]{article}
 \usepackage{geometry}
-\geometry{margin=4em, top=8em,  headheight=\paperheight}
+\geometry{paperwidth=8.5in,  paperheight=13in, margin=4em, top=8em,  headheight=\paperheight}
 \usepackage[export]{adjustbox}
 \usepackage{array}
 \usepackage{amsmath}
@@ -57,8 +57,169 @@
 \title{}
 \date{}
 
-\newcommand{\template}{
+\begin{luacode*}
+utils = require("../utils")
+function toFix(num, n)
+	return string.format("%." .. n .. "f", num)
+end
+\end{luacode*}
+\begin{document}
+
 %\directlua{tex.print(utils.genVersion())}
+\Huge
+\begin{center}
+  {\Large \textbf{DON'T DROWSE DECEMBER (DDD)}}\\
+  {\normalsize Math Class Wake-Up \& Reflection Challenge}
+\end{center}
+{\large
+\noindent Welcome to \textbf{Don't Drowse December (DDD)}! Staying alert and engaged during math class takes intentional energy. Take a few minutes to reflect honestly on what keeps your brain switched on and how we can bring that same focus into our classroom.
+\vspace{1em}
+\begin{enumerate}[leftmargin=*]
+\item
+{The Unstoppable Zone}
+
+What are the activities, hobbies, or tasks that you could do for hours and \textbf{never} fall asleep doing? List at least two or three, and briefly explain what makes them so gripping for you.
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\item
+Math vs. Your Preferred Activities
+ 
+How does doing math feel different from the activities you listed above? Think about the pace, the way your brain is used, how you interact with others, or what makes those activities feel effortless while math might feel tiring.
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill\ {\footnotesize(continue on the next page)}
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+\item
+The Anti-Drowse Action Plan
+
+When you start feeling drowsy or unfocused during math class, what specific strategies, habits, or classroom adjustments actually help wake you up and keep you engaged?
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+
+\hrulefill
+\vspace{1em}
+\end{enumerate}
+}
+\clearpage
+\tools
+
+\begin{luacode*}
+function genTable()
+	tex.print("\\begin{center}\\begin{tabular}{|c|c|}\\hline x&y\\\\")
+	for i = 6, 9 do
+		tex.print("\\hline" .. 1+0.1*i.."&\\rule{10em}{0pt}".. "\\\\")
+	end
+	tex.print("\\hline\\end{tabular}\\end{center}")
+end
+\end{luacode*}
+
+Let $y = x^3$.
+\begin{enumerate}
+\item
+Complete the following table
+\vspace{\stretch{1}}
+\par
+
+\renewcommand{\arraystretch}{1.3}
+\directlua{genTable()}
+\par
+\vspace{\stretch{1}}
+
+Based on the table, find two consecutive tenths between which $\sqrt[3]{5}$ lies and fill the blanks below.
+\vspace{\stretch{1}}
+
+\[
+\rule{6em}{0.4pt} < \sqrt[3]{5} < \rule{6em}{0.4pt}
+\]
+\end{enumerate}
+\clearpage
+
 \tools
 
 \Huge
@@ -279,20 +440,4 @@ Explain how you know.
 \hrulefill
 \vspace{1em}
 \end{enumerate}
-}
-\begin{luacode*}
-utils = require("../utils")
-function toFix(num, n)
-	return string.format("%." .. n .. "f", num)
-end
-\end{luacode*}
-\begin{document}
-\begin{luacode*}
-for i=2, 2 do
-	if i == 2 then
-		tex.print("\\renewcommand{\\assessmentType}{Summative}")
-	end
-	tex.print("\\template")
-end
-\end{luacode*}
 \end{document}

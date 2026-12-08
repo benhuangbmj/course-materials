@@ -1,8 +1,27 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage[letterpaper,margin=1.5cm]{geometry}
-\usepackage{tikz}
-\usepackage{helvet}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
 \usepackage{luacode}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{polynom}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes}
+\usepackage{helvet}
+
 \renewcommand{\familydefault}{\sfdefault}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -26,15 +45,14 @@
 }
 
 \begin{document}
-\
-
 \begin{luacode*}
 ftcsv = require("../ftcsv")
 verdicts = ftcsv.parse("combined.csv", {headers = false})
+results = ftcsv.parse("results.csv", {headers=false})
 
 function placeAt(x, y, cb)
   tex.print("\\begin{tikzpicture}[remember picture, overlay]")
-  tex.print(string.format("\\node[anchor=north west, inner sep=0pt] at ([xshift=%scm, yshift=%scm]current page.north west) {", x, y))
+  tex.print(string.format("\\node[anchor=south east, inner sep=0pt] at ([xshift=%scm, yshift=%scm]current page.north west) {", x, y))
   cb()
   tex.print("};")
   tex.print("\\end{tikzpicture}")
@@ -44,29 +62,32 @@ function printComment(str)
   tex.print("\\parbox[t]{45em}{\\huge Comment: \\LARGE " .. str .. "}")
 end
 
-function printVerdict(verdict)
+function printVerdict(verdict, row)
   if #verdict < 3 then return end
-  tex.print("{\\renewcommand{\\arraystretch}{1.5}")
-  tex.print("\\LARGE\\begin{tabular}{|c|r|}")
+  tex.print("\\begin{minipage}{0.3\\textwidth}")
+  tex.print("\\normalsize Student ID Recognized: " .. results[row+1][5] .. "\\par\\vspace{1em}")
+  tex.print("{\\large\\renewcommand{\\arraystretch}{1.5}")
+  tex.print("{\\color{black}\\begin{tabular}{|c|c|r|}")
   tex.print("\\hline")
+  tex.print("Questions&Responses&Verdicts\\\\\\hline")
   for i, col in ipairs(verdict) do
-    if i > #verdict - 2 then break end
-    if i ~= #verdict - 2 then
-      tex.print(i .. " & " .. col .. " \\\\ \\hline")
+    if i ~= #verdict then
+      tex.print(i .. "&" ..  results[row+1][i+5] .. "&" .. col .. " \\\\ \\hline")
     else
-      tex.print("Score & " .. col .. " \\\\ \\hline")
+      tex.print("Score && " .. col .. " \\\\ \\hline")
     end
   end
-  tex.print("\\end{tabular}}")
+  tex.print("\\end{tabular}}}")
+  tex.print("\\end{minipage}")
 end
 
 for i, verdict in ipairs(verdicts) do
   tex.print("{\\Huge SCORED}")
-  placeAt(16, -12, function() printVerdict(verdict) end)
-  if verdict[#verdict - 1] ~= ""  then
+  placeAt(20,-27, function() printVerdict(verdict, i) end)
+  --[[if verdict[#verdict - 1] ~= ""  then
     placeAt(2, -23, function() printComment(verdict[#verdict - 1]) end)
-  end
-  tex.print("~\\clearpage")
+  end]]
+  tex.print("\\clearpage")
 end
 \end{luacode*}
 

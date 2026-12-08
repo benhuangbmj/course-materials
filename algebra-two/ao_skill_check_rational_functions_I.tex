@@ -7,13 +7,7 @@
 \usepackage{amsfonts}
 \usepackage{fancyhdr}
 \usepackage{luacode}
-\newcommand{\assessmentType}{Formative}
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{BASE Algebra II}
-\chead{Rational Functions I}
-\directlua{pageNum = 1}
-\rhead{AO\#7 Skill Check, Page \thepage}% \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 3 then pageNum = 1 end}}
+
 \usepackage{lastpage}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -37,7 +31,13 @@
 
 \DeclareMathOperator{\xd}{d\!}
 \DeclareMathOperator{\proj}{proj}
-
+\newcommand{\assessmentType}{Formative}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{BASE Algebra II}
+\chead{Rational Functions I}
+\directlua{pageNum = 1}
+\rhead{AO\#7 Skill Check, Page \thepage}% \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 3 then pageNum = 1 end}}
 \title{}
 \date{}
 
