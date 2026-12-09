@@ -60,10 +60,31 @@
 \title{}
 \date{}
 
-\newcommand{\template}{
+\begin{luacode*}
+utils = require("../utils")
+function toFix(num, n)
+	return string.format("%." .. n .. "f", num)
+end
+\end{luacode*}
+\begin{document}
 \Huge
+
+\tools[NO CALCULATOR]
+\begin{enumerate}[leftmargin = *]
+\item
+Find a solution to each equation
+\vspace{2em}
+\begin{enumerate} [leftmargin = *, itemsep = 4em]
+\item $x^2 = 25$\quad \rule{10em}{0.4pt}
+\item $z^2 = 7$\quad \rule{10em}{0.4pt}
+\item $y^3 = 8$\quad \rule{10em}{0.4pt}
+\item $w^3=19$\quad \rule{10em}{0.4pt}
+\end{enumerate}
+\end{enumerate}
+
+\clearpage
 \tools[graphing calculator]
-\begin{enumerate}
+\begin{enumerate}[leftmargin = *]
 \item The solution set to the equation \[\displaystyle \frac{6}{k} + \frac{k+2}{k+3} = \frac{2}{k^2+3k}\] is
 \begin{enumerate}[leftmargin = *, itemsep = 2em, label = (\arabic*)]
 \item
@@ -226,13 +247,4 @@ $ \frac{x}{x+7} = 1 + \frac{x}{7}$
 \hrulefill
 \end{enumerate}
 \end{enumerate}
-}
-\begin{luacode*}
-utils = require("../utils")
-function toFix(num, n)
-	return string.format("%." .. n .. "f", num)
-end
-\end{luacode*}
-\begin{document}
-\template
 \end{document}

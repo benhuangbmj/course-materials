@@ -101,6 +101,7 @@ for i=1, #group_index do
     tex.sprint("\\begin{itemize}[leftmargin=*, label=$\\bullet$]")
     for _ , target in ipairs(targets) do	
     tex.sprint("\\item")
+    tex.print("(\\textbf{" .. (target.rubric_standard)  .. "}) ")
     tex.sprint(target.learning_target)
     tex.sprint("\\vspace{\\stretch{1}}")
     end
