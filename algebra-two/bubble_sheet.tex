@@ -2,19 +2,21 @@
 \usepackage[letterpaper,margin=1.5cm]{geometry}
 \usepackage{tikz}
 \usepackage{helvet}
+\usepackage{graphicx}
+\graphicspath{{../img}}
 \renewcommand{\familydefault}{\sfdefault}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newcommand{\identification}{
 \noindent
 {\large
-First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspace{\stretch{1}} Date \raisebox{0.3em}{\underline{\quad\color{gray}\today\quad} \hspace{\stretch{1}}} Period \rule{2em}{.4pt}\hspace{\stretch{1}}
+First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspace{\stretch{1}} Date \raisebox{0.3em}{\underline{\quad\today\quad} \hspace{\stretch{1}}} Period \rule{2em}{.4pt}\hspace{\stretch{1}}
 }\par
 \vspace{1em}
 }
 
 % ---------- Settings ----------
-\newcommand{\printcolor}{white}
+\newcommand{\printcolor}{black}
 \newcommand{\numIDdigits}{9}      % number of digits in the student ID
 \newcommand{\bubbleR}{0.2}        % bubble radius (cm)
 \newcommand{\numrows}{12}
@@ -32,7 +34,7 @@ First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspac
   }
 }
 \begin{document}
-
+\color{\printcolor}
 \begin{center}
   {\huge Answer Sheet}\\
   {\small Use a dark pencil. Fill bubbles completely. Erase cleanly to change an answer. Do NOT use a pen.}
@@ -45,11 +47,12 @@ First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspac
 \identification
 \hrule
 \vspace{1em}
-\begin{minipage}{0.6\textwidth}
-
+\begin{minipage}{0.62\textwidth}
+\newcommand{\logowidth}{0.05}
+\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}\hfill\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}
+\vspace{0.5em}\par
 % ---------- Student ID bubbles (vertical columns, digits 0-9) ----------
 \noindent
-\color{white}
 \begin{tikzpicture}
   \node[anchor=north west] at (0,0.1)
     {\large Student ID};
@@ -84,11 +87,12 @@ First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspac
   % Questions 1--\numrows (left), \numrows+1--2\numrows (right)
   \foreach \q in {1,...,12}{
     \pgfmathsetmacro{\y}{-0.8-0.5*(\q-1)}
-    \answerrow{0.5}{\y}{\q}
+    \answerrow{1}{\y}{\q}
     \pgfmathtruncatemacro{\r}{\q+\numrows}
     \answerrow{6.8}{\y}{\r}
   }
 \end{tikzpicture}
-
+\vspace{0.5em}\par
+\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}\hfill\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}
 \end{minipage}
 \end{document}
