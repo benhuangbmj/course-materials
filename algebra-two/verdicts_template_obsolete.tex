@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.5cm]{geometry}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\usepackage{luacode}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{polynom}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---------- Settings ----------
+\newcommand{\numIDdigits}{8}      % number of digits in the student ID
+\newcommand{\bubbleR}{0.2}        % bubble radius (cm)
+\newcommand{\numrows}{12}
+% \bubble{x}{y}{label}
+\newcommand{\bubble}[3]{%
+  \draw[line width=0.5pt] (#1,#2) circle (\bubbleR);
+  \node[font=\fontsize{7}{7}\selectfont, text=black!100] at (#1,#2) {#3};
+}
+
+% \answerrow{x}{y}{question number}  -> choices 1,2,3,4
+\newcommand{\answerrow}[3]{%
+  \node[font=\small\bfseries, anchor=east] at (#1+0.8,#2) {#3.};
+  \foreach \k in {1,2,3,4}{%
+    \bubble{#1+0.8+0.35+0.8*\k-0.8}{#2}{\k}
+  }
+}
+
+\begin{document}
+\begin{luacode*}
+ftcsv = require("../ftcsv")
+verdicts = ftcsv.parse("combined.csv", {headers = false})
+results = ftcsv.parse("results.csv", {headers=false})
+info=ftcsv.parse("base_student_ids_2026-2027.csv", {headers=true})
+
+function table.findByID(tbl, value)
+    for i, record in ipairs(tbl) do
+       if record["Student ID"] == value then 
+       	return record["Student name"] 
+	end
+    end
+    return "N/A"
+end
+
+function placeAt(x, y, cb)
+  tex.print("\\begin{tikzpicture}[remember picture, overlay]")
+  tex.print(string.format("\\node[anchor=south east, inner sep=0pt] at ([xshift=%scm, yshift=%scm]current page.north west) {", x, y))
+  cb()
+  tex.print("};")
+  tex.print("\\end{tikzpicture}")
+end
+
+function printComment(str)
+  tex.print("\\parbox[t]{45em}{\\huge Comment: \\LARGE " .. str .. "}")
+end
+
+function printVerdict(verdict, row)
+  if #verdict < 3 then return end
+  local student_id = results[row+1][5]
+  tex.print("\\begin{minipage}{0.3\\textwidth}")
+  tex.print("\\normalsize ID Recognized: " .. student_id .. "\\par\\vspace{1em}")
+  tex.print("Name Matched: " .. table.findByID(info, student_id) .. "\\par\\vspace{1em}")
+  tex.print("{\\large\\renewcommand{\\arraystretch}{1.5}")
+  tex.print("{\\color{black}\\begin{tabular}{|c|c|r|}")
+  tex.print("\\hline")
+  tex.print("Questions&Responses&Verdicts\\\\\\hline")
+  for i, col in ipairs(verdict) do
+    if i ~= #verdict then
+      tex.print(i .. "&" ..  results[row+1][i+5] .. "&" .. col .. " \\\\ \\hline")
+    else
+      tex.print("Score && " .. col .. " \\\\ \\hline")
+    end
+  end
+  tex.print("\\end{tabular}}}")
+  tex.print("\\end{minipage}")
+end
+
+for i, verdict in ipairs(verdicts) do
+  tex.print("{\\Huge SCORED}")
+  placeAt(20,-27, function() printVerdict(verdict, i) end)
+  --[[if verdict[#verdict - 1] ~= ""  then
+    placeAt(2, -23, function() printComment(verdict[#verdict - 1]) end)
+  end]]
+  tex.print("\\clearpage")
+end
+\end{luacode*}
+
+\end{document}
