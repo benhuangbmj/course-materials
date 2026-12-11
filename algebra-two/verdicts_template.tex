@@ -1,4 +1,4 @@
-\documentclass[10pt]{article}
+\documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.5cm]{geometry}
 \usepackage[export]{adjustbox}
 \usepackage{array}
@@ -19,62 +19,156 @@
 \usepackage{setspace}
 \usepackage{pdfpages}
 \usepackage{tikz}
-\usetikzlibrary{angles,quotes}
-\usepackage{helvet}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{amssymb}
+\usepackage{pifont}
 
-\renewcommand{\familydefault}{\sfdefault}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+\newcommand{\cmark}{\ding{51}} % checkmark
+\newcommand{\xmark}{\ding{55}} % cross mark
+\newcommand{\identification}{
+\noindent
+{
+First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.25em}{\underline{\footnotesize\ \phantom{\today}\ }}\  Period \rule{3em}{0.4pt}
+}\par
+\vspace{1em}
+}
 
 % ---------- Settings ----------
-\newcommand{\numIDdigits}{8}      % number of digits in the student ID
+\newcommand{\printcolor}{white}
+\newcommand{\numIDdigits}{9}      % number of digits in the student ID
 \newcommand{\bubbleR}{0.2}        % bubble radius (cm)
 \newcommand{\numrows}{12}
 % \bubble{x}{y}{label}
 \newcommand{\bubble}[3]{%
   \draw[line width=0.5pt] (#1,#2) circle (\bubbleR);
-  \node[font=\fontsize{7}{7}\selectfont, text=black!100] at (#1,#2) {#3};
+  \node[font=\fontsize{7}{7}\selectfont, text=\printcolor!100] at (#1,#2) {#3};
 }
 
 % \answerrow{x}{y}{question number}  -> choices 1,2,3,4
 \newcommand{\answerrow}[3]{%
-  \node[font=\small\bfseries, anchor=east] at (#1+0.8,#2) {#3.};
+  \node[font=\small, anchor=east] at (#1+0.8,#2) {#3.};
   \foreach \k in {1,2,3,4}{%
     \bubble{#1+0.8+0.35+0.8*\k-0.8}{#2}{\k}
   }
 }
+\newcommand{\bubblesheet}{
 
+\color{\printcolor}
+
+% ---------- Handwritten name / ID ----------
+\identification
+\hrule
+
+\begin{center}
+  {\LARGE Answer Sheet}\\[0.5em]
+  {\small\bf Use a dark pencil. Fill bubbles completely. Erase cleanly to change an answer. Do NOT use a pen.}
+\end{center}
+
+\begin{minipage}[t]{0.62\textwidth}
+\newcommand{\logowidth}{0.05}
+\vspace{0pt}\par
+\phantom{\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}}\hfill\phantom{\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}}
+\vspace{0.5em}\par
+% ---------- Student ID bubbles (vertical columns, digits 0-9) ----------
+\noindent
+\begin{tikzpicture}
+  \node[anchor=north west] at (0,0.1)
+    {\large Student ID};
+  \node[anchor=north west, font=\scriptsize, text=\printcolor!60] at (4.75,-6.5)
+    {Fill one bubble per column.};
+
+  % each column: header box for the digit, then 0..9 going down
+  \foreach \c in {1,...,\numIDdigits}{
+    \pgfmathsetmacro{\cx}{3+0.9*(\c-1)}
+    \draw[line width=0.6pt] (\cx-0.35,0.2) rectangle (\cx+0.35,-0.5);
+    \foreach \d in {0,...,9}{
+      \pgfmathsetmacro{\cy}{-1.2-0.55*\d}
+      \bubble{\cx}{\cy}{\d}
+    }
+  }
+  % light column guides
+  \foreach \c in {1,...,\numIDdigits}{
+    \pgfmathsetmacro{\cx}{3+0.9*(\c-1)}
+    \draw[\printcolor!15, rounded corners=6pt] (\cx-0.38,-0.8) rectangle (\cx+0.38,-6.45);
+  }
+\end{tikzpicture}
+
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+% ---------- Answers ----------
+\noindent
+\begin{tikzpicture}
+  \node[anchor=north west] at (0,0.3) {\large Answers};
+
+  % Questions 1--\numrows (left), \numrows+1--2\numrows (right)
+  \foreach \q in {1,...,12}{
+    \pgfmathsetmacro{\y}{-0.8-0.5*(\q-1)}
+    \answerrow{1}{\y}{\q}
+    \pgfmathtruncatemacro{\r}{\q+\numrows}
+    \answerrow{6.8}{\y}{\r}
+  }
+\end{tikzpicture}
+\vspace{0.5em}\par
+\phantom{\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}}\hfill\phantom{\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}}
+\end{minipage}\hfill
+}
 \begin{document}
 \begin{luacode*}
 ftcsv = require("../ftcsv")
 verdicts = ftcsv.parse("combined.csv", {headers = false})
 results = ftcsv.parse("results.csv", {headers=false})
+info=ftcsv.parse("base_student_ids_2026-2027.csv", {headers=true})
+
+function table.findByID(tbl, value)
+    for i, record in ipairs(tbl) do
+       if record["Student ID"] == value then 
+       	return record["Student name"] 
+	end
+    end
+    return "N/A"
+end
 
 function placeAt(x, y, cb)
-  tex.print("\\begin{tikzpicture}[remember picture, overlay]")
-  tex.print(string.format("\\node[anchor=south east, inner sep=0pt] at ([xshift=%scm, yshift=%scm]current page.north west) {", x, y))
+  tex.print(string.format("\\node[anchor=north west] at (%s,%s) {", x, y))
   cb()
   tex.print("};")
-  tex.print("\\end{tikzpicture}")
+end
+
+function parseVerdict(str)
+	if str == "Correct"  then
+		return "\\cmark"
+	elseif str == "Incorrect" then
+		return "\\xmark"
+	else
+		return " "
+	end
 end
 
 function printComment(str)
   tex.print("\\parbox[t]{45em}{\\huge Comment: \\LARGE " .. str .. "}")
 end
 
-function printVerdict(verdict, row)
+function printVerdict(verdict, row, results)
   if #verdict < 3 then return end
-  tex.print("\\begin{minipage}{0.3\\textwidth}")
-  tex.print("\\normalsize Student ID Recognized: " .. results[row+1][5] .. "\\par\\vspace{1em}")
-  tex.print("{\\large\\renewcommand{\\arraystretch}{1.5}")
-  tex.print("{\\color{black}\\begin{tabular}{|c|c|r|}")
+  local student_id = results[row+1][5]
+  tex.print("\\color{black}\\begin{minipage}{\\textwidth}")
+  tex.print("{\\Large\\bf SCORED}\\par at \\today\\par\\vspace{1em}")
+  tex.print("\\normalsize ID Recognized: " .. student_id .. "\\par\\vspace{0em}")
+  tex.print("Name Matched: " .. table.findByID(info, student_id) .. "\\par\\vspace{.5em}")
+  tex.print("{\\renewcommand{\\arraystretch}{1.5}")
+  tex.print("{\\color{black}\\begin{tabular}{|c|c|c|}")
   tex.print("\\hline")
-  tex.print("Questions&Responses&Verdicts\\\\\\hline")
+  tex.print("&Responses&Verdicts\\\\\\hline")
   for i, col in ipairs(verdict) do
     if i ~= #verdict then
-      tex.print(i .. "&" ..  results[row+1][i+5] .. "&" .. col .. " \\\\ \\hline")
+      tex.print(i .. "&" ..  results[row+1][i+5] .. "&" .. parseVerdict(col) .. " \\\\ \\hline")
     else
-      tex.print("Score && " .. col .. " \\\\ \\hline")
+      tex.print("\\multicolumn{3}{|l|}{\\bf Score\\hfill" .. col .. "} \\\\ \\hline")
     end
   end
   tex.print("\\end{tabular}}}")
@@ -82,13 +176,17 @@ function printVerdict(verdict, row)
 end
 
 for i, verdict in ipairs(verdicts) do
-  tex.print("{\\Huge SCORED}")
-  placeAt(20,-27, function() printVerdict(verdict, i) end)
+  tex.print("\\bubblesheet")
+  tex.print("\\begin{minipage}[t]{0.34\\textwidth}")
+  tex.print("\\vspace{0pt}\\par\\begin{tikzpicture}")
+  tex.print("\\draw[dashed, line width = 1pt] (0,0) -- (0, -22);")
+  tex.print("\\node at (4, -0.25) {\\bf\\Large GRADER'S USE ONLY};")
+  placeAt(0.85,-1, function() printVerdict(verdict, i, results) end)
+  tex.print("\\end{tikzpicture}\\end{minipage}")  
   --[[if verdict[#verdict - 1] ~= ""  then
     placeAt(2, -23, function() printComment(verdict[#verdict - 1]) end)
   end]]
   tex.print("\\clearpage")
 end
 \end{luacode*}
-
 \end{document}
