@@ -23,6 +23,8 @@
 \graphicspath{{../img}}
 \usepackage{amssymb}
 \usepackage{pifont}
+\usepackage{ragged2e} % better line breaks than plain \raggedright
+
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -37,6 +39,7 @@ First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.25em}{\underline{\
 }
 
 % ---------- Settings ----------
+\newcommand{\assessment}{}
 \newcommand{\printcolor}{white}
 \newcommand{\numIDdigits}{9}      % number of digits in the student ID
 \newcommand{\bubbleR}{0.2}        % bubble radius (cm)
@@ -157,12 +160,13 @@ function printVerdict(verdict, row, results)
   if #verdict < 3 then return end
   local student_id = results[row+1][5]
   tex.print("\\color{black}\\begin{minipage}{\\textwidth}")
-  tex.print("{\\Large\\bf SCORED}\\par at \\today\\par\\vspace{1em}")
-  tex.print("\\normalsize ID Recognized: " .. student_id .. "\\par\\vspace{0em}")
-  tex.print("Name Matched: " .. table.findByID(info, student_id) .. "\\par\\vspace{.5em}")
+  tex.print("{\\Large\\bf SCORED}\\par {\\it at \\today}\\par\\vspace{.5em}")
+  tex.print("\\normalsize {\\bf ID Recognized:}\\newline {\\it " .. student_id .. "}\\par\\vspace{0.25em}")
+  tex.print("\\RaggedRight {\\bf Name Matched:}\\newline {\\it " .. table.findByID(info, student_id) .. "}\\par\\vspace{.5em}")
   tex.print("{\\renewcommand{\\arraystretch}{1.5}")
   tex.print("{\\color{black}\\begin{tabular}{|c|c|c|}")
   tex.print("\\hline")
+  tex.print("\\multicolumn{3}{|l|}{\\bf \\assessment} \\\\ \\hline")
   tex.print("&Responses&Verdicts\\\\\\hline")
   for i, col in ipairs(verdict) do
     if i ~= #verdict then

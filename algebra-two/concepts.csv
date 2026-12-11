@@ -30,7 +30,12 @@
 29,A horizontal  asymptote of a rational function is ,"a horizontal line that a function's graph gets infinitely close to as $x$ gets greater and greater either positively or negatively, e.g., $y =  2$ is a horizontal asymptote of $y = \frac{2x+1}{x-2}$"
 30,$\sqrt x$ means ,"the \textbf{positive square root} of $x$, that is, the positive number whose square equals $x$, e.g., $\sqrt{16} = 4$, and $(\sqrt3)^2 = 3$"
 31,$\sqrt[n]x$ means,"the (positive, when $n$ is even) $n$-th root of $x$, that is, the (positive) number whose $n$-th power equals $x$, e.g., $\sqrt[3]{-8} = -2$, and $\sqrt[5]{32} = 2$"
+11,The base of $x^4$ is,$x$
 11,It means,"$4$ copies of $x$ multiply together, i.e., $x^4 = x\cdot x\cdot x\cdot x$"
 11,The exponent of $x^4$ is,$4$
 32,An extraneous solution is ,"an effective solution produced in the process of solving the equation  but not legitimate to the original equation, e.g., $x=0$ is an extraneous solution to $\frac{0}{x} = 2$"
 33,"To solve a rational equation, firstly, we ","transform the rational equation into a polynomial equation by multiplying the least common multiple of the denominators through the entire equation, e.g., $\frac{1}{x} = \frac{2}{x-1}$ $\Rightarrow$ $\frac{1}{x}\cdot x(x-1) = \frac{2}{x-1}\cdot x(x-1)$ $\Rightarrow$ $x-1 = 2x$ "
+34,"If $x^m\cdot x^n = x^a$, then $a$ is","$m+n$, e.g., $2^3 \cdot 2^2 = 8\cdot 4=32 = 2^5$"
+35,"If $(x^m)^n = x^b$, then $b$ is","$mn$, e.g., $(2^3)^2 = 8^2 = 64 = 2^6$"
+36,"if $a\ne  0$, then $a^0=$",$1$
+37,"If $a>0$ and $n$ is a natural number, then $a^{1/n}$ is equivalent to","$\sqrt[n]{a}$, namely, the $n-$th root of $a$, e.g., $5^{1/6} = \sqrt[6]5$, because $(5^{1/6})^6 = 5^{1/6\cdot 6} = 5^1 = 5 = (\sqrt[6]5)^6$"
