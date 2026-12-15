@@ -90,6 +90,17 @@ end
 end
 return output, ind
 end
+
+function parseStandard(str)
+	if str == "A" then
+		return "ARGUE"
+	elseif str == "M" then
+		return "MODEL"
+	elseif str == "P" then
+		return "BE PRECISE"
+	end
+	return str		
+end
 ftcsv = require("../ftcsv")
 local learning_targets = ftcsv.parse("learning_targets.csv")
 local grouped_LT, group_index = groupByUL(learning_targets)
@@ -101,7 +112,7 @@ for i=1, #group_index do
     tex.sprint("\\begin{itemize}[leftmargin=*, label=$\\bullet$]")
     for _ , target in ipairs(targets) do	
     tex.sprint("\\item")
-    tex.print("(\\textbf{" .. (target.rubric_standard)  .. "}) ")
+    tex.print("(\\textbf{" .. parseStandard(target.rubric_standard)  .. "}) ")
     tex.sprint(target.learning_target)
     tex.sprint("\\vspace{\\stretch{1}}")
     end
