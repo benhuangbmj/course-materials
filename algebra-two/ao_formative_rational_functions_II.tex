@@ -1,0 +1,127 @@
+\documentclass[twoside, 11pt]{article}
+\usepackage{geometry}
+\geometry{bottom=4em,top=6em, inner=2.2cm, outer=4em,  headheight=\paperheight}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\usepackage{luacode}
+
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{polynom}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{{\rm e}}
+\newcommand{\pobr}[1]{\left\langle#1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+
+\DeclareMathOperator{\xd}{d\!}
+\DeclareMathOperator{\proj}{proj}
+\newcommand{\assessmentType}{Formative}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\includegraphics[width=0.04\textwidth]{base_logo.jpg}\quad BASE Algebra II}
+\chead{Rational Functions II}
+\directlua{pageNum = 1}
+\rhead{AO \#8 Formative , Page \thepage}% \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 3 then pageNum = 1 end}}
+\title{}
+\date{}
+
+\newcommand{\scoringscheme}{{\bf\noindent Scoring Scheme: A correct answer receives 4 points. A blank receives 0.5 point. An incorrect answer receives no point.}}
+\newcommand{\nowriting}{
+\begin{center}
+{\huge\bf Please do NOT write on this page.\par Record your answers on the answer sheet.}
+\end{center}
+}
+\newcommand{\scoresection}{
+\noindent
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{ARGUE}&\textbf{MODEL}&\textbf{BE PRECISE}\\
+\hline
+\rule{0em}{3em}\raisebox{1em}{N/A}&&\\
+\hline
+\end{tabular}
+\par
+\vspace{1em}
+}
+\newcommand{\identification}{
+\noindent
+{\large
+First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.3em}{\underline{\color{gray}\today}}\ Period \rule{2em}{.4pt}
+}\par
+\vspace{1em}
+}
+
+\newcommand{\template}{
+%\directlua{tex.print(utils.genVersion())}
+\identification
+\noindent
+\textbf{Tools:} TI-84/83
+\vspace{0.5em}
+
+\begin{enumerate}[leftmargin=*, itemsep=2em]
+\item
+Kiran is solving \(\frac{2x-3}{x-1} = \frac{2}{x(x-1)}\) for \(x\), and he uses these steps:
+\begin{align}
+\frac{2x-3}{x-1} &= \frac{2}{x(x-1)}\\
+(x-1)\left(\frac{2x-3}{x-1}\right) &=x(x-1)\left(\frac{2}{x(x-1)}\right) \\
+2x - 3 & =2\\
+2x&=5\\
+x&=2.5
+\end{align}
+He checks his answer and finds that it isn't a solution to the original equation, so he writes ``no solutions.'' Unfortunately, Kiran made a mistake while solving. 
+
+\begin{enumerate}[leftmargin=*]
+\item
+Find his error. Specify the number(s) of the step(s), and describe what he should have done concisely.
+\vspace{\stretch{1}}
+\item Calculate the actual solution(s) via the following steps.
+\begin{enumerate}[leftmargin=*]
+\item
+Transform the rational equation into a polynomial equation by multiplying both sides with the least common multiple of the denominators.
+\vspace{\stretch{1}}
+\clearpage
+\item
+Convert the resulted quadratic equation into the standard form.
+\vspace{\stretch{1}}
+\item Solve the quadratic equation in the standard form by factoring or by the quadratic formula \(\displaystyle x = \frac{-b\pm\sqrt{b^2 - 4ac}}{2a}\).
+\vspace{\stretch{1}}
+\item Check for extraneous solutions.
+\vspace{\stretch{1}}
+\end{enumerate}
+\end{enumerate}
+\end{enumerate}
+}
+\begin{luacode*}
+utils = require("../utils")
+function toFix(num, n)
+	return string.format("%." .. n .. "f", num)
+end
+\end{luacode*}
+
+\begin{document}
+\begin{luacode*}
+for i=2, 2 do
+	if i == 2 then
+		tex.print("\\renewcommand{\\assessmentType}{Summative}")
+	end
+	tex.print("\\template")
+end
+\end{luacode*}
+\end{document}
