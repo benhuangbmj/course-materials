@@ -34,10 +34,10 @@
 \newcommand{\assessmentType}{Formative}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\includegraphics[width=0.04\textwidth]{base_logo.jpg}\quad BASE Algebra II}
+\lhead{BASE Algebra II}
 \chead{Rational Functions II}
 \directlua{pageNum = 1}
-\rhead{AO \#8 Formative , Page \thepage}% \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 3 then pageNum = 1 end}}
+\rhead{AO \#8 Formative, Page  \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 2 then pageNum = 1 end}}
 \title{}
 \date{}
 
@@ -47,18 +47,16 @@
 {\huge\bf Please do NOT write on this page.\par Record your answers on the answer sheet.}
 \end{center}
 }
-\newcommand{\scoresection}{
+\newcommand{\scoresection}[1]{
 \noindent
-\renewcommand{\arraystretch}{2}
-\begin{tabular}{|c|c|c|}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|}
 \hline
-\textbf{ARGUE}&\textbf{MODEL}&\textbf{BE PRECISE}\\
+\textbf{\footnotesize #1}\\
 \hline
-\rule{0em}{3em}\raisebox{1em}{N/A}&&\\
+\rule{4em}{0em}\rule{0em}{3.5em}\\
 \hline
 \end{tabular}
-\par
-\vspace{1em}
 }
 \newcommand{\identification}{
 \noindent
@@ -70,7 +68,6 @@ First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.3em}{\underline{\c
 
 \newcommand{\template}{
 %\directlua{tex.print(utils.genVersion())}
-\identification
 \noindent
 \textbf{Tools:} TI-84/83
 \vspace{0.5em}
@@ -78,6 +75,7 @@ First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.3em}{\underline{\c
 \begin{enumerate}[leftmargin=*, itemsep=2em]
 \item
 Kiran is solving \(\frac{2x-3}{x-1} = \frac{2}{x(x-1)}\) for \(x\), and he uses these steps:
+\setcounter{equation}{0}
 \begin{align}
 \frac{2x-3}{x-1} &= \frac{2}{x(x-1)}\\
 (x-1)\left(\frac{2x-3}{x-1}\right) &=x(x-1)\left(\frac{2}{x(x-1)}\right) \\
@@ -89,7 +87,7 @@ He checks his answer and finds that it isn't a solution to the original equation
 
 \begin{enumerate}[leftmargin=*]
 \item
-Find his error. Specify the number(s) of the step(s), and describe what he should have done concisely.
+Find his error. Specify the number of the incorrect step, and describe concisely what he should have done 
 \vspace{\stretch{1}}
 \item Calculate the actual solution(s) via the following steps.
 \begin{enumerate}[leftmargin=*]
@@ -107,21 +105,31 @@ Convert the resulted quadratic equation into the standard form.
 \end{enumerate}
 \end{enumerate}
 \end{enumerate}
+\clearpage
 }
 \begin{luacode*}
 utils = require("../utils")
+
 function toFix(num, n)
 	return string.format("%." .. n .. "f", num)
+end
+
+function printIdentification(student)
+	tex.print("\\noindent\\scoresection{ARGUE}\\hfill\\parbox{0.55\\textwidth}{\\LARGE Name: \\hfill" .. string.format("\\textbf{%s %s}\\quad ", student["Student First Name"], student["Student Last Name"]) .. "\\newline Student ID:\\hfill \\textbf{" .. student["Student External ID"] .. "}\\newline Date:\\hfill \\textbf{\\today}}")
 end
 \end{luacode*}
 
 \begin{document}
 \begin{luacode*}
-for i=2, 2 do
-	if i == 2 then
-		tex.print("\\renewcommand{\\assessmentType}{Summative}")
+ftcsv = require("../ftcsv")
+local studentInfo = ftcsv.parse("../roster_2026-2027.csv", {headers=true})
+
+for _, student in ipairs(studentInfo) do
+	if student["Student External ID"] ~= "" then
+		printIdentification(student)
+		tex.print("\\par\\vspace{1em}\\noindent\\hrulefill\\par\\vspace{1em}")
+		tex.print("\\template")
 	end
-	tex.print("\\template")
 end
 \end{luacode*}
 \end{document}

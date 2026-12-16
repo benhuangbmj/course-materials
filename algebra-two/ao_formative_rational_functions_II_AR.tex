@@ -1,0 +1,141 @@
+\documentclass[twoside, 11pt]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.05]{Amiri}
+\usepackage{geometry}
+\geometry{bottom=4em,top=6em, inner=2.2cm, outer=4em,  headheight=\paperheight}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\usepackage{luacode}
+
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{polynom}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{{\rm e}}
+\newcommand{\pobr}[1]{\left\langle#1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+
+\DeclareMathOperator{\xd}{d\!}
+\DeclareMathOperator{\proj}{proj}
+\newcommand{\assessmentType}{تكويني}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{BASE الجبر الثاني}
+\chead{الدوال الكسرية II}
+\directlua{pageNum = 1}
+\rhead{AO \#8 تكويني، الصفحة  \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 2 then pageNum = 1 end}}
+\title{}
+\date{}
+
+\newcommand{\scoringscheme}{{\bf\noindent نظام الدرجات: تحصل الإجابة الصحيحة على 4 نقاط. وتحصل الإجابة الفارغة على 0.5 نقطة. ولا تحصل الإجابة الخاطئة على أي نقطة.}}
+\newcommand{\nowriting}{
+\begin{center}
+{\huge\bf يُرجى عدم الكتابة على هذه الصفحة.\par سجّل إجاباتك في ورقة الإجابة.}
+\end{center}
+}
+\newcommand{\scoresection}[1]{
+\noindent
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|}
+\hline
+\textbf{\footnotesize #1}\\
+\hline
+\rule{4em}{0em}\rule{0em}{3.5em}\\
+\hline
+\end{tabular}
+}
+\newcommand{\identification}{
+\noindent
+{\large
+الاسم الأول \hrulefill\\ اسم العائلة \hrulefill\\ التاريخ \\raisebox{0.3em}{\underline{\color{gray}\today}}\\ الحصة \\rule{2em}{.4pt}
+}\par
+\vspace{1em}
+}
+
+\newcommand{\template}{
+%\directlua{tex.print(utils.genVersion())}
+\noindent
+\textbf{الأدوات:} TI-84/83
+\vspace{0.5em}
+
+\begin{enumerate}[leftmargin=*, itemsep=2em]
+\item
+يحاول كيران حل المعادلة \(\frac{2x-3}{x-1} = \frac{2}{x(x-1)}\) بالنسبة إلى \(x\)، ويتبع الخطوات الآتية:
+\setcounter{equation}{0}
+\begin{align}
+\frac{2x-3}{x-1} &= \frac{2}{x(x-1)}\\
+(x-1)\left(\frac{2x-3}{x-1}\right) &=x(x-1)\left(\frac{2}{x(x-1)}\right) \\
+2x - 3 & =2\\
+2x&=5\\
+x&=2.5
+\end{align}
+يتحقق من إجابته ويكتشف أنها ليست حلاً للمعادلة الأصلية، لذلك يكتب «لا توجد حلول». لكن كيران ارتكب خطأً أثناء الحل.
+
+\begin{enumerate}[leftmargin=*]
+\item
+حدّد الخطأ الذي ارتكبه. اذكر رقم الخطوة غير الصحيحة، واشرح بإيجاز ما كان ينبغي عليه فعله.
+\vspace{\stretch{1}}
+\item أوجد الحل أو الحلول الفعلية باتباع الخطوات الآتية.
+\begin{enumerate}[leftmargin=*]
+\item
+حوّل المعادلة الكسرية إلى معادلة كثير حدود بضرب طرفَي المعادلة في المضاعف المشترك الأصغر للمقامات.
+\vspace{\stretch{1}}
+\clearpage
+\item
+حوّل المعادلة التربيعية الناتجة إلى الصورة القياسية.
+\vspace{\stretch{1}}
+\item حل المعادلة التربيعية في صورتها القياسية باستخدام التحليل إلى عوامل أو القانون العام للمعادلة التربيعية:
+\(\displaystyle x = \frac{-b\pm\sqrt{b^2 - 4ac}}{2a}\).
+\vspace{\stretch{1}}
+\item تحقّق من وجود حلول دخيلة.
+\vspace{\stretch{1}}
+\end{enumerate}
+\end{enumerate}
+\end{enumerate}
+\clearpage
+}
+\begin{luacode*}
+utils = require("../utils")
+
+function toFix(num, n)
+	return string.format("%." .. n .. "f", num)
+end
+
+function printIdentification(student)
+	tex.print("\\\\noindent\\\\scoresection{التبرير}\\\\hfill\\\\parbox{0.55\\\\textwidth}{\\\\LARGE الاسم: \\\\hfill" .. string.format("\\\\textbf{%s %s}\\\\quad ", student["Student First Name"], student["Student Last Name"]) .. "\\\\newline رقم الطالب:\\\\hfill \\\\textbf{" .. student["Student External ID"] .. "}\\\\newline التاريخ:\\\\hfill \\\\textbf{\\\\today}}")
+end
+\end{luacode*}
+
+\begin{document}
+\begin{luacode*}
+ftcsv = require("../ftcsv")
+local studentInfo = ftcsv.parse("../roster_2026-2027.csv", {headers=true})
+
+for _, student in ipairs(studentInfo) do
+	if student["Student External ID"] ~= "" then
+		printIdentification(student)
+		tex.print("\\\\par\\\\vspace{1em}\\\\noindent\\\\hrulefill\\\\par\\\\vspace{1em}")
+		tex.print("\\\\template")
+	end
+end
+\end{luacode*}
+\end{document}

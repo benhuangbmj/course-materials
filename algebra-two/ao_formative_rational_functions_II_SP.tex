@@ -1,0 +1,139 @@
+\documentclass[twoside, 11pt]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish}
+\setotherlanguage{english}
+\usepackage{geometry}
+\geometry{bottom=4em,top=6em, inner=2.2cm, outer=4em,  headheight=\paperheight}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\usepackage{luacode}
+
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{polynom}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{{\rm e}}
+\newcommand{\pobr}[1]{\left\langle#1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+
+\DeclareMathOperator{\xd}{d\!}
+\DeclareMathOperator{\proj}{proj}
+\newcommand{\assessmentType}{Formativa}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{BASE Álgebra II}
+\chead{Funciones racionales II}
+\directlua{pageNum = 1}
+\rhead{AO \#8 Formativa, Página  \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 2 then pageNum = 1 end}}
+\title{}
+\date{}
+
+\newcommand{\scoringscheme}{{\bf\noindent Criterio de puntuación: Una respuesta correcta recibe 4 puntos. Una respuesta en blanco recibe 0.5 puntos. Una respuesta incorrecta no recibe puntos.}}
+\newcommand{\nowriting}{
+\begin{center}
+{\huge\bf Por favor, NO escribas en esta página.\par Registra tus respuestas en la hoja de respuestas.}
+\end{center}
+}
+\newcommand{\scoresection}[1]{
+\noindent
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|}
+\hline
+\textbf{\footnotesize #1}\\
+\hline
+\rule{4em}{0em}\rule{0em}{3.5em}\\
+\hline
+\end{tabular}
+}
+\newcommand{\identification}{
+\noindent
+{\large
+Nombre \hrulefill\\ Apellido \hrulefill\\ Fecha \\raisebox{0.3em}{\underline{\color{gray}\today}}\\ Período \\rule{2em}{.4pt}
+}\par
+\vspace{1em}
+}
+
+\newcommand{\template}{
+%\directlua{tex.print(utils.genVersion())}
+\noindent
+\textbf{Herramientas:} TI-84/83
+\vspace{0.5em}
+
+\begin{enumerate}[leftmargin=*, itemsep=2em]
+\item
+Kiran está resolviendo \(\frac{2x-3}{x-1} = \frac{2}{x(x-1)}\) para \(x\), y utiliza los siguientes pasos:
+\setcounter{equation}{0}
+\begin{align}
+\frac{2x-3}{x-1} &= \frac{2}{x(x-1)}\\
+(x-1)\left(\frac{2x-3}{x-1}\right) &=x(x-1)\left(\frac{2}{x(x-1)}\right) \\
+2x - 3 & =2\\
+2x&=5\\
+x&=2.5
+\end{align}
+Comprueba su respuesta y descubre que no es una solución de la ecuación original, así que escribe «no hay soluciones». Desafortunadamente, Kiran cometió un error al resolverla.
+
+\begin{enumerate}[leftmargin=*]
+\item
+Encuentra su error. Indica el número del paso incorrecto y describe brevemente qué debería haber hecho.
+\vspace{\stretch{1}}
+\item Calcula la(s) solución(es) real(es) siguiendo estos pasos.
+\begin{enumerate}[leftmargin=*]
+\item
+Transforma la ecuación racional en una ecuación polinómica multiplicando ambos lados por el mínimo común múltiplo de los denominadores.
+\vspace{\stretch{1}}
+\clearpage
+\item
+Convierte la ecuación cuadrática resultante a su forma estándar.
+\vspace{\stretch{1}}
+\item Resuelve la ecuación cuadrática en forma estándar mediante factorización o usando la fórmula cuadrática \(\displaystyle x = \frac{-b\pm\sqrt{b^2 - 4ac}}{2a}\).
+\vspace{\stretch{1}}
+\item Comprueba si hay soluciones extrañas.
+\vspace{\stretch{1}}
+\end{enumerate}
+\end{enumerate}
+\end{enumerate}
+\clearpage
+}
+\begin{luacode*}
+utils = require("../utils")
+
+function toFix(num, n)
+	return string.format("%." .. n .. "f", num)
+end
+
+function printIdentification(student)
+	tex.print("\\noindent\\scoresection{ARGUMENTAR}\\hfill\\parbox{0.55\\textwidth}{\\LARGE Nombre: \\hfill" .. string.format("\\textbf{%s %s}\\quad ", student["Student First Name"], student["Student Last Name"]) .. "\\newline ID del estudiante:\\hfill \\textbf{" .. student["Student External ID"] .. "}\\newline Fecha:\\hfill \\textbf{\\today}}")
+end
+\end{luacode*}
+
+\begin{document}
+\begin{luacode*}
+ftcsv = require("../ftcsv")
+local studentInfo = ftcsv.parse("../roster_2026-2027.csv", {headers=true})
+
+for _, student in ipairs(studentInfo) do
+	if student["Student External ID"] ~= "" then
+		printIdentification(student)
+		tex.print("\\par\\vspace{1em}\\noindent\\hrulefill\\par\\vspace{1em}")
+		tex.print("\\template")
+	end
+end
+\end{luacode*}
+\end{document}
