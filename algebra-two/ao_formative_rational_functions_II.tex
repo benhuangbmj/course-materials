@@ -120,12 +120,16 @@ end
 \end{luacode*}
 
 \begin{document}
+
+\identification
+\scoresection{ARGUE}\hfill
+\template
 \begin{luacode*}
 ftcsv = require("../ftcsv")
 local studentInfo = ftcsv.parse("../roster_2026-2027.csv", {headers=true})
 
 for _, student in ipairs(studentInfo) do
-	if student["Student External ID"] ~= "" then
+	if student["Student External ID"] ~= "" and student.Active == "1" then
 		printIdentification(student)
 		tex.print("\\par\\vspace{1em}\\noindent\\hrulefill\\par\\vspace{1em}")
 		tex.print("\\template")
