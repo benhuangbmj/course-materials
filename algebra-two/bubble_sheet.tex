@@ -2,13 +2,14 @@
 \usepackage[letterpaper,margin=1.5cm]{geometry}
 \usepackage{tikz}
 \usepackage{graphicx}
+\usepackage{luacode}
 \graphicspath{{../img}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\newcommand{\identification}{
+\newcommand{\identification}[1]{
 \noindent
 {
-First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.25em}{\underline{\footnotesize\ \phantom{\today}\ }}\  Period \rule{3em}{0.4pt}
+#1 \hfill \ Date \raisebox{0.25em}{\underline{\footnotesize\ \phantom{\today}\ }}\  Period \rule{3em}{0.4pt}
 }\par
 \vspace{1em}
 }
@@ -31,26 +32,7 @@ First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.25em}{\underline{\
     \bubble{#1+0.8+0.35+0.8*\k-0.8}{#2}{\k}
   }
 }
-\begin{document}
-\color{\printcolor}
-
-% ---------- Handwritten name / ID ----------
-\identification
-\hrule
-
-\begin{center}
-  {\LARGE Answer Sheet}\\[0.5em]
-  {\small\bf Use a dark pencil. Fill bubbles completely. Erase cleanly to change an answer. Do NOT use a pen.}
-\end{center}
-
-\begin{minipage}[t]{0.62\textwidth}
-\newcommand{\logowidth}{0.05}
-\vspace{0pt}\par
-\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}\hfill\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}
-\vspace{0.5em}\par
-% ---------- Student ID bubbles (vertical columns, digits 0-9) ----------
-\noindent
-\begin{tikzpicture}
+\newcommand{\drawID}{
   \node[anchor=north west] at (0,0.1)
     {\large Student ID};
   \node[anchor=north west, font=\scriptsize, text=\printcolor!60] at (4.75,-6.5)
@@ -70,13 +52,17 @@ First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.25em}{\underline{\
     \pgfmathsetmacro{\cx}{3+0.9*(\c-1)}
     \draw[\printcolor!15, rounded corners=6pt] (\cx-0.38,-0.8) rectangle (\cx+0.38,-6.45);
   }
+}
+\newcommand{\drawgradesection}{
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}\par
+\begin{tikzpicture}
+\draw[dashed, line width = 1pt] (0,0) -- (0, -22);
+\node at (4, -0.25) {\bf\Large GRADER'S USE ONLY};
 \end{tikzpicture}
-
-\vspace{4pt}
-\hrule
-\vspace{6pt}
-
-% ---------- Answers ----------
+\end{minipage}
+}
+\newcommand{\drawanswer}{
 \noindent
 \begin{tikzpicture}
   \node[anchor=north west] at (0,0.3) {\large Answers};
@@ -89,14 +75,47 @@ First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.25em}{\underline{\
     \answerrow{6.8}{\y}{\r}
   }
 \end{tikzpicture}
-\vspace{0.5em}\par
+}
+\newcommand{\logowidth}{0.05}
+\newcommand{\drawlogo}{
 \includegraphics[width=\logowidth\textwidth]{base_logo.jpg}\hfill\includegraphics[width=\logowidth\textwidth]{base_logo.jpg}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.34\textwidth}
-\vspace{0pt}\par
-\begin{tikzpicture}
-\draw[dashed, line width = 1pt] (0,0) -- (0, -22);
-\node at (4, -0.25) {\bf\Large GRADER'S USE ONLY};
-\end{tikzpicture}
-\end{minipage}
+}
+\newcommand{\printtitle}{
+\begin{center}
+  {\LARGE Answer Sheet}\\[0.5em]
+  {\small\bf Use a dark pencil. Fill bubbles completely. Erase cleanly to change an answer. Do NOT use a pen.}
+\end{center}
+}
+\begin{luacode*}
+function drawID(str)
+	for i=1,9 do
+		digit = tonumber(str:sub(i,i))
+		tex.print(string.format("\\node[anchor=north west] at (%s, 0.2) {\\LARGE\\bf %s};", 2.7 + (i-1)*0.9, digit))
+		tex.print(string.format("\\filldraw (%s, %s) circle (\\bubbleR);", 3+0.9*(i-1),-1.2 - 0.55*digit))
+	end
+end
+\end{luacode*}
+
+\begin{document}
+\color{\printcolor}
+\begin{luacode*}
+ftcsv = require("../ftcsv")
+info = ftcsv.parse("../roster_2026-2027.csv", {headers=true})
+for _, record in ipairs(info) do
+	if record.Active == "0" and record["Student External ID"] ~= "" then
+		tex.print("\\identification{\\textbf{\\Large ".. record["Student First Name"] .. " " .. record["Student Last Name"] ..  "}}\\hrule")
+		tex.print("\\printtitle")
+		tex.print("\\begin{minipage}[t]{0.62\\textwidth}\\vspace{0pt}\\par")
+		tex.print("\\drawlogo\\vspace{0.5em}\\par\\noindent")
+		tex.print("\\begin{tikzpicture}")
+		tex.print("\\drawID")
+		drawID(record["Student External ID"])
+		tex.print("\\end{tikzpicture}\\vspace{4pt}\\hrule\\vspace{6pt}")
+		tex.print("\\drawanswer\\vspace{0.5em}\\par")
+		tex.print("\\drawlogo")
+		tex.print("\\end{minipage}\\hfill")
+		tex.print("\\drawgradesection\\clearpage")
+	end
+end
+\end{luacode*}
 \end{document}
