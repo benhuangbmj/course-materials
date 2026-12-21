@@ -1,0 +1,87 @@
+\documentclass[twoside, 10pt]{article}
+\usepackage{geometry}
+\geometry{bottom=4em,top=6em, inner=2.2cm, outer=4em,  headheight=\paperheight}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\usepackage{luacode}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Algebra II - BASE}
+\chead{Radical Equations}
+\directlua{pageNum = 1}
+\rhead{EOT\#1, Page \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 100 then pageNum = 1 end}}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{polynom}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{{\rm e}}
+\newcommand{\pobr}[1]{\left\langle#1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+
+\DeclareMathOperator{\xd}{d\!}
+\DeclareMathOperator{\proj}{proj}
+
+\title{}
+\date{}
+
+\newcommand{\template}{
+\directlua{tex.print(utils.genVersion())}
+\noindent
+{\large
+First Name \rule{6em}{.1pt}\hspace{\stretch{1}} Last Name \rule{6em}{.1pt}\hspace{\stretch{1}} Date \rule{1.5em}{.1pt} -- \rule{1.5em}{.1pt} -- \rule{1.5em}{.1pt}\hspace{\stretch{1}} Period \rule{2em}{.1pt}\hspace{\stretch{1}} Score \rule{2em}{.1pt}
+}
+\vspace{1em}
+}
+
+\begin{luacode*}
+utils = require("../utils")
+\end{luacode*}
+
+\begin{document}
+\template
+\noindent
+Here are the standard steps for solving a radical equation:
+\begin{enumerate}[label = Step \arabic*., leftmargin=*]
+\item
+Isolate the radical expression on one side of the equation.
+\item
+Raise both sides of the equation to the same power to eliminate the radical.
+\item
+Rewrite the resulting equation in standard form and solve it.
+\item
+Check all candidate solutions in the original equation for extraneous roots.
+\end{enumerate}
+
+Thales attempts to solve \(\displaystyle \sqrt{x+5} - x = 3\). Believing Step~1 is redundant and tedious, he writes the following work:
+\setcounter{equation}{0}
+\begin{align}
+\sqrt{x+5} - x &= 3\\
+\left(\sqrt{x+5} - x\right)^2 &= 3^2\\
+(x+5) + x^2 &= 9\\
+x^2 + x - 4 &= 0\\
+x &= \frac{-1 \pm \sqrt{17}}{2}.
+\end{align}
+He tests his solutions, confirms that neither satisfies the original equation, and concludes ``no solution.'' However, his reasoning contains an algebraic error.
+
+\begin{enumerate}[leftmargin=*]
+\item
+Identify Thales's mistake by specifying the transition between numbered lines, and explain what he should have done instead.
+\item
+Using Thales's equation as an example, show what happens if you skip Step~1 and square correctly. Explain why isolating the radical is still preferred (including how it affects the degree of the resulting polynomial equation and the number of candidate solutions to check).
+\item
+Solve \(\displaystyle \sqrt{x+5} - x = 3\) properly, showing all algebraic steps and clearly identifying any extraneous solutions.
+\end{enumerate}
+
+\end{document}
