@@ -1,4 +1,4 @@
-\documentclass[twoside, 10pt]{article}
+\documentclass[twoside, 11pt]{article}
 \usepackage{geometry}
 \geometry{bottom=4em,top=6em, inner=2.2cm, outer=4em,  headheight=\paperheight}
 \usepackage[export]{adjustbox}
@@ -7,12 +7,7 @@
 \usepackage{amsfonts}
 \usepackage{fancyhdr}
 \usepackage{luacode}
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{Algebra II - BASE}
-\chead{Radical Equations}
-\directlua{pageNum = 1}
-\rhead{EOT\#1, Page \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 100 then pageNum = 1 end}}
+
 \usepackage{lastpage}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -23,6 +18,10 @@
 \pgfplotsset{compat=1.18}
 \usepackage{tabularx}
 \usepackage{polynom}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes}
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\e}{{\rm e}}
@@ -32,17 +31,44 @@
 
 \DeclareMathOperator{\xd}{d\!}
 \DeclareMathOperator{\proj}{proj}
-
+\newcommand{\assessmentType}{Formative}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{BASE Algebra II}
+\chead{Radical Equations II}
+\directlua{pageNum = 1}
+\rhead{EOT \#1, Page  \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 2 then pageNum = 1 end}}
 \title{}
 \date{}
 
-\newcommand{\template}{
-\directlua{tex.print(utils.genVersion())}
+\newcommand{\scoringscheme}{{\bf\noindent Scoring Scheme: A correct answer receives 4 points. A blank receives 0.5 point. An incorrect answer receives no point.}}
+\newcommand{\nowriting}{
+\begin{center}
+{\huge\bf Please do NOT write on this page.\par Record your answers on the answer sheet.}
+\end{center}
+}
+\newcommand{\scoresection}[1]{
+\noindent
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|}
+\hline
+\textbf{\footnotesize #1}\\
+\hline
+\rule{4em}{0em}\rule{0em}{3.5em}\\
+\hline
+\end{tabular}
+}
+\newcommand{\identification}{
 \noindent
 {\large
-First Name \rule{6em}{.1pt}\hspace{\stretch{1}} Last Name \rule{6em}{.1pt}\hspace{\stretch{1}} Date \rule{1.5em}{.1pt} -- \rule{1.5em}{.1pt} -- \rule{1.5em}{.1pt}\hspace{\stretch{1}} Period \rule{2em}{.1pt}\hspace{\stretch{1}} Score \rule{2em}{.1pt}
-}
+First Name \hrulefill\ Last Name \hrulefill\ Date \raisebox{0.3em}{\underline{\color{gray}\today}}\ Period \rule{2em}{.4pt}
+}\par
 \vspace{1em}
+}
+
+
+\newcommand{\template}{
+%\directlua{tex.print(utils.genVersion())}
 }
 
 \begin{luacode*}
@@ -61,7 +87,7 @@ Raise both sides of the equation to the same power to eliminate the radical.
 \item
 Rewrite the resulting equation in standard form and solve it.
 \item
-Check all candidate solutions in the original equation for extraneous roots.
+Check all candidate solutions in the original equation for extraneous solutions.
 \end{enumerate}
 
 Thales attempts to solve \(\displaystyle \sqrt{x+5} - x = 3\). Believing Step~1 is redundant and tedious, he writes the following work:
@@ -79,7 +105,7 @@ He tests his solutions, confirms that neither satisfies the original equation, a
 \item
 Identify Thales's mistake by specifying the transition between numbered lines, and explain what he should have done instead.
 \item
-Using Thales's equation as an example, show what happens if you skip Step~1 and square correctly. Explain why isolating the radical is still preferred (including how it affects the degree of the resulting polynomial equation and the number of candidate solutions to check).
+Using Thales's equation as an example, show what happens if you skip Step~1 and square correctly. Explain why isolating the radical shouldn't be skipped.
 \item
 Solve \(\displaystyle \sqrt{x+5} - x = 3\) properly, showing all algebraic steps and clearly identifying any extraneous solutions.
 \end{enumerate}
