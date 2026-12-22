@@ -1,4 +1,4 @@
-\documentclass[twoside, 10pt]{article}
+\documentclass[twoside, 11pt]{article}
 \usepackage{geometry}
 \geometry{bottom=4em,top=6em, inner=2.2cm, outer=4em,  headheight=\paperheight}
 \usepackage[export]{adjustbox}
@@ -7,13 +7,7 @@
 \usepackage{amsfonts}
 \usepackage{fancyhdr}
 \usepackage{luacode}
-\newcommand{\assessmentType}{Formative}
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{BASE Algebra II}
-\chead{Polynomial VI}
-\directlua{pageNum = 1}
-\rhead{AO\#6 Skill Check, Page \thepage}% \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 3 then pageNum = 1 end}}
+
 \usepackage{lastpage}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -37,19 +31,23 @@
 
 \DeclareMathOperator{\xd}{d\!}
 \DeclareMathOperator{\proj}{proj}
-
+\newcommand{\assessmentType}{Formative}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{BASE Algebra II}
+\chead{Polynomials VI}
+\directlua{pageNum = 1}
+\rhead{AO\#6 Skill Check, Page \thepage}% \directlua{tex.print(pageNum); pageNum = pageNum + 1; if pageNum > 3 then pageNum = 1 end}}
 \title{}
 \date{}
 
-\newcommand{\template}{
-
-%\directlua{tex.print(utils.genVersion())}
-\noindent
-{\large
-First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspace{\stretch{1}} Date \raisebox{0.3em}{\underline{\quad\color{gray}\today\quad} \hspace{\stretch{1}}} Period \rule{2em}{.4pt}\hspace{\stretch{1}}
+\newcommand{\scoringscheme}{{\bf\noindent Scoring Scheme: A correct answer receives 4 points. A blank receives 0.5 point. An incorrect answer receives no point.}}
+\newcommand{\nowriting}{
+\begin{center}
+{\bf Please do NOT write on this page.\par Record your answers in the answer sheet. \par Return it to the proctor upon completion of the assessment.}
+\end{center}
 }
-\vspace{1em}
-
+\newcommand{\scoresection}{
 \noindent
 \renewcommand{\arraystretch}{2}
 \begin{tabular}{|c|c|c|}
@@ -59,16 +57,32 @@ First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspac
 \rule{0em}{3em}\raisebox{1em}{N/A}&&\\
 \hline
 \end{tabular}
+\par
+\vspace{1em}
+}
+\newcommand{\identification}{
+\noindent
+{\large
+First Name \rule{7em}{.4pt}\hspace{\stretch{1}} Last Name \rule{7em}{.4pt}\hspace{\stretch{1}} Date \raisebox{0.3em}{\underline{\color{gray}\today} \hspace{\stretch{1}}} Period \rule{2em}{.4pt}\hspace{\stretch{1}}
+}
+}
 
+\newcommand{\template}{
+
+%\directlua{tex.print(utils.genVersion())}
+\identification\par
+\noindent
+\hrulefill
+\nowriting
 \vspace{1em}
 \noindent
 \textbf{Tools:} TI-84/83
 \vspace{1em}
 
-\begin{enumerate}[leftmargin=*, itemsep=0em]
+\begin{enumerate}[leftmargin=*, itemsep=3em]
 \item
 Which description could represent the graph of $f(x) = 4x^2(x+a) - x - a$, if $a$ is an integer?
-\begin{enumerate}[label = (\arabic*), itemsep=2em]
+\begin{enumerate}[label = (\arabic*), itemsep=1em]
 \item 
 As $x\to-\infty$, $f(x) \to \infty$, as $x\to\infty$, $f(x)\to\infty$, and the graph has $3$ $x$-intercepts.
 \item
@@ -78,14 +92,9 @@ As $x\to-\infty$, $f(x) \to \infty$, as $x\to\infty$, $f(x)\to-\infty$, and the 
 \item
 As $x\to-\infty$, $f(x) \to -\infty$, as $x\to\infty$, $f(x)\to\infty$, and the graph has $4$ $x$-intercepts.
 \end{enumerate}
-\vspace{2em}
-\textbf{Answer}: \rule{4em}{.4pt}
 \item The graph of the function $p(x)$ is sketched below.
-Which equation could represent $p(x)$?
-
-
+Which equation could represent $p(x)$?\par
 \begin{minipage}{.45\textwidth}
-
 \begin{enumerate}[label = (\arabic*), itemsep=1em]
 \item
 $p(x) = (x^2-9)(x-2)$
@@ -114,16 +123,13 @@ $p(x) = x^3 + 2x^2 - 9x - 18$
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
-
-\vspace{2em}
-\textbf{Answer}: \rule{4em}{.4pt}
 \item
 What is the solution set of the following system of equations?
 \begin{align*}
 y &= 3x+6\\
 y &= (x+4)^2 - 10
 \end{align*}
-\begin{enumerate}[label = (\arabic*), itemsep=2em]
+\begin{enumerate}[label = (\arabic*), itemsep=1em]
 \item
 $\left\{(-5,-9)\right\}$
 \item
@@ -133,11 +139,9 @@ $\left\{(0,6),\ (-5,-9)\right\}$
 \item
 $\left\{(0,6),\ (5,21)\right\}$
 \end{enumerate}
-\vspace{2em}
-\textbf{Answer}: \rule{4em}{.4pt}
 \clearpage
 \item Which expression is equivalent to $(x+2)^2 - 5(x+2) + 6$?
-\begin{enumerate}[label = (\arabic*), itemsep=2em]
+\begin{enumerate}[label = (\arabic*), itemsep=1em]
 \item
 $x(x-1)$
 \item
@@ -147,10 +151,8 @@ $(x-4)(x+3)$
 \item
 $(x-6)(x+1)$
 \end{enumerate}
-\vspace{1em}
-\textbf{Answer}: \rule{4em}{.4pt}
 \item Given $\displaystyle f(x) = \frac{x^2 - 4}{x+5}$, Select \textbf{all} values that make $f(x)$ equal to $0$.
-\begin{enumerate}[label = (\arabic*), itemsep=2em]
+\begin{enumerate}[label = (\arabic*), itemsep=1em]
 \item
 $-5$
 \item
@@ -164,25 +166,20 @@ $2$
 \item
 $4$
 \end{enumerate}
-\vspace{1em}
-\textbf{Answer}: \rule{4em}{.4pt}
-\item Match each expression in A -- D to an equivalent expression in $(1)$ -- $(4)$.
-
-\begin{tabular}{ll}
-\textbf{Answer}\\
-\rule{0em}{3em}\rule{4em}{0.4pt} & A. $(a+b)^2$\\
-\rule{0em}{3em}\rule{4em}{0.4pt} & B. $(a-b)^2$\\
-\rule{0em}{3em}\rule{4em}{0.4pt} & C. $a(b+c)$\\
-\rule{0em}{3em}\rule{4em}{0.4pt} & D. $\frac{1}{a} + \frac{1}{b}$
+\end{enumerate}
+\vspace{2em}
+\noindent
+{\bf
+Match each expression in 6 -- 9 to an equivalent expression in $(1)$ -- $(4)$.}\par\vspace{1em}
+\noindent
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{ll|l}
+ 6. &$(a+b)^2$\hspace{3em} &\hspace{3em} (1)\quad $ab+ac$\\
+ 7. &$(a-b)^2$&\hspace{3em} (2)\quad  $\frac{a+b}{ab}$\\
+ 8. &$a(b+c)$&\hspace{3em} (3)\quad $a^2 + 2ab+b^2$\\
+ 9. &$\frac{1}{a} + \frac{1}{b}$&\hspace{3em} (4)\quad $a^2-2ab+b^2$
 \end{tabular}
-\begin{enumerate}[label=(\arabic*), itemsep = 1em]
-\item
-$ab+ac$
-\item $\frac{a+b}{ab}$
-\item $a^2 + 2ab+b^2$
-\item $a^2-2ab+b^2$
-\end{enumerate}
-\end{enumerate}
+
 }
 \begin{luacode*}
 utils = require("../utils")
