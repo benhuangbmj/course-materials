@@ -78,9 +78,8 @@ First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspac
 \scoringscheme
 \begin{enumerate}[leftmargin=*, itemsep=2em]
 \item
-A rational function is the \rule{6em}{0.4pt} of two polynomial functions.\par
-\noindent
-(1) sum\hspace{\stretch{1}} (2) difference \hspace{\stretch{1}} (3) product \hspace{\stretch{1}} (4) quotient
+A rational function is the \rule{6em}{0.4pt} of two polynomial functions.\par\noindent
+\directlua{ local choices = {"quotient", "sum", "product", "difference"}; utils.printChoices(choices, answers, true);}
 \item
 Which point is on the graph of $f(x) = \frac{x^2 - 1}{x+1}$?\par
 \noindent
@@ -251,6 +250,7 @@ end
 
 \begin{document}
 \begin{luacode*}
+answers = {}
 for i=2, 2 do
 	if i == 2 then
 		tex.print("\\renewcommand{\\assessmentType}{Summative}")

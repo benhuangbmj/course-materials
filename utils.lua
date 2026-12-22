@@ -44,4 +44,43 @@ function utils.printFraction(b, e)
 		return "\\frac{1}{" .. math.floor(b^(-e)) .. "}"
 	end
 end
+function utils.permuteTable(tbl)
+	local n = #tbl
+	for i = 1, n do
+		local j = math.random(1,n)
+		tbl[i], tbl[j] = tbl[j], tbl[i]
+	end	
+end
+
+function findInTable(tbl, target) 
+	for i = 1, #tbl do
+		if tbl[i] == target then
+			return i
+		end
+	end
+	return nil
+end
+
+function utils.randomizeChoices(n)
+	local output = {}
+	for i = 1, n do
+		table.insert(output, i)
+	end
+	utils.permuteTable(output)
+	local answer = findInTable(output, 1)
+	return output, answer
+end
+
+function utils.printChoices(choices, answers, horizontal)
+	if horizontal then
+		local indices, answer = utils.randomizeChoices(4)
+		for j, i in ipairs(indices) do 
+			tex.print(string.format("(%s) %s ", j, choices[i])) 
+			if j ~= #indices then
+				tex.print("\\hspace{\\stretch{1}} ")
+			end
+		end 
+		table.insert(answers, answer)
+	end
+end
 return utils
