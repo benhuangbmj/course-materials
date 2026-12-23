@@ -118,7 +118,7 @@ end
 ftcsv = require("../ftcsv")
 info = ftcsv.parse("../roster_2026-2027.csv", {headers=true})
 for _, record in ipairs(info) do
-	if record.Active ~= "3" and record["Student External ID"] ~= "" then
+	if record.Active ~= "2" and record["Student External ID"] ~= "" then
 		tex.print("\\identification{\\textbf{\\Large ".. record["Student First Name"] .. " " .. record["Student Last Name"] ..  "}}\\hrule")
 		tex.print("\\printtitle")
 		tex.print("\\begin{minipage}[t]{0.62\\textwidth}\\vspace{0pt}\\par")
