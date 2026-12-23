@@ -72,15 +72,21 @@ function utils.randomizeChoices(n)
 end
 
 function utils.printChoices(choices, answers, horizontal)
+	local indices, answer = utils.randomizeChoices(4)
+	table.insert(answers, answer)
 	if horizontal then
-		local indices, answer = utils.randomizeChoices(4)
 		for j, i in ipairs(indices) do 
 			tex.print(string.format("(%s) %s ", j, choices[i])) 
 			if j ~= #indices then
 				tex.print("\\hspace{\\stretch{1}} ")
 			end
-		end 
-		table.insert(answers, answer)
+		end
+	else 
+		 tex.print("\\begin{enumerate}[label=(\\arabic*), leftmargin=*, itemsep=1em]")
+		 for _, i in ipairs(indices) do 
+			tex.print(string.format("\\item %s ", choices[i])) 	
+		end
+		 tex.print("\\end{enumerate}")
 	end
 end
 return utils

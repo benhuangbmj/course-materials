@@ -79,7 +79,7 @@ First Name \rule{6em}{.4pt}\hspace{\stretch{1}} Last Name \rule{6em}{.4pt}\hspac
 \begin{enumerate}[leftmargin=*, itemsep=2em]
 \item
 A rational function is the \rule{6em}{0.4pt} of two polynomial functions.\par\noindent
-\directlua{ local choices = {"quotient", "sum", "product", "difference"}; utils.printChoices(choices, answers, true);}
+\directlua{local choices = {"quotient", "sum", "product", "difference"}; utils.printChoices(choices, answers, true);}
 \item
 Which point is on the graph of $f(x) = \frac{x^2 - 1}{x+1}$?\par
 \noindent
@@ -91,14 +91,7 @@ Which expression is NOT a rational function?\par
 (1) $\displaystyle \frac{x^\frac{1}{2}+1}{2x^{2}-1}$\hspace{\stretch{1}} (2) $\displaystyle\frac{x^2-x+2}{x+2}$ \hspace{\stretch{1}} (3) $x^3+3x^2 -4$ \hspace{\stretch{1}} (4) $1$
 \item
 Which is NOT in the domain of $\frac{2x^2+10x-28}{4x+28}$?
-\begin{enumerate}[label = (\arabic*), itemsep=0.5em]
-\item
-7, only
-\item $-7$, only
-\item 7 or $-2$
-\item $-7$ or 2
-\end{enumerate}
-
+\directlua{local choices = {"\\(7\\), only", "\\(-7\\), only", "\\(7\\) or \\(2\\)", "\\(-7\\) or \\(2\\)"}; utils.printChoices(choices, answers)}
 \item
 What is the solution set of the equation $\frac{2}{x} - \frac{3x}{x+3} = \frac{x}{x+3}$?
 \begin{enumerate}[label = (\arabic*), itemsep=0.5em]
