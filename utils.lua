@@ -71,16 +71,23 @@ function utils.randomizeChoices(n)
 	return output, answer
 end
 
-function utils.printChoices(choices, answers, horizontal)
-	local indices, answer = utils.randomizeChoices(4)
+function utils.printChoices(choices, answers, columns)
+	local indices, answer = utils.randomizeChoices(#choices)
 	table.insert(answers, answer)
-	if horizontal then
+	if columns then
+		local ratio = 1/columns
+		local dim = "p{" .. ratio .. "\\textwidth}"
+		local layout = string.rep(dim, columns)
+		tex.print("\\renewcommand{\\arraystretch}{1.5}\\begin{tabular}{".. layout .. "}")
 		for j, i in ipairs(indices) do 
 			tex.print(string.format("(%s) %s ", j, choices[i])) 
-			if j ~= #indices then
-				tex.print("\\hspace{\\stretch{1}} ")
+			if j%columns ~= 0 then
+				tex.print("&")
+			elseif j < #indices then
+				tex.print("\\\\")
 			end
 		end
+		tex.print("\\end{tabular}\\renewcommand{\\arraystretch}{1}")
 	else 
 		 tex.print("\\begin{enumerate}[label=(\\arabic*), leftmargin=*, itemsep=1em]")
 		 for _, i in ipairs(indices) do 
