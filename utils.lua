@@ -74,7 +74,7 @@ end
 function utils.printChoices(choices, answers, columns)
 	local indices, answer = utils.randomizeChoices(#choices)
 	table.insert(answers, answer)
-	if columns then
+		if columns then
 		local ratio = 1/columns
 		local dim = "p{" .. ratio .. "\\textwidth}"
 		local layout = string.rep(dim, columns)
@@ -95,5 +95,23 @@ function utils.printChoices(choices, answers, columns)
 		end
 		 tex.print("\\end{enumerate}")
 	end
+end
+function utils.printAnswerKey(ansewrs, version)
+	tex.print("\\noindent\\textbf{Answer Key (V" .. version[1] .. "):}\\begin{enumerate}")
+	for _, answer in ipairs(answers) do
+		tex.print("\\item (".. answer .. ")")
+	end
+	tex.print("\\end{enumerate}")
+end
+function utils.updateVersion(version)
+	version[1] = version[1] + 1
+end
+function utils.generateAnswerKeyFile(fileName, version, answers)
+	local parse = {"A","B","C","D"}
+	local file=io.open("answer_key_" .. fileName .. "_V" .. version[1] .. ".csv", "w")
+	for i, answer in ipairs(answers) do
+        file:write(table.concat({"q"..i, parse[answer]}, ",") .. "\n")
+    end
+    file:close()
 end
 return utils
